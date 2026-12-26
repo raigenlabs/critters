@@ -122,23 +122,81 @@ export function PixelIcon({
 }
 
 /**
- * Pixel cloud decoration matching dinolab's layered #FFFFFF / #E6E6EE / #D2D2DA clouds.
+ * Pixel cloud decoration with crisp stepped white highlights and soft cool-white shading.
  */
-export function PixelCloud({ width = 180 }: { readonly width?: number }) {
+export function PixelCloud({
+  width = 180,
+  variant = "billow",
+}: {
+  readonly width?: number;
+  readonly variant?: "billow" | "ridge";
+}) {
+  if (variant === "ridge") {
+    return (
+      <svg
+        width={width}
+        viewBox="0 0 28 11"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        style={{ display: "block" }}
+      >
+        {/* Soft pale-blue/cool-white outer shadow */}
+        <rect x="16" y="1" width="2" height="1" fill="#C7DCF0" />
+        <rect x="14" y="2" width="6" height="1" fill="#C7DCF0" />
+        <rect x="4" y="3" width="3" height="1" fill="#C7DCF0" />
+        <rect x="12" y="3" width="10" height="1" fill="#C7DCF0" />
+        <rect x="3" y="4" width="21" height="1" fill="#C7DCF0" />
+        <rect x="2" y="5" width="24" height="2" fill="#C7DCF0" />
+        <rect x="1" y="7" width="26" height="2" fill="#C7DCF0" />
+        <rect x="1" y="9" width="26" height="1" fill="#B5D0EA" />
+
+        {/* Pure white fluffy peaks */}
+        <rect x="16" y="1" width="1" height="1" fill="#FFFFFF" />
+        <rect x="15" y="2" width="5" height="1" fill="#FFFFFF" />
+        <rect x="5" y="3" width="2" height="1" fill="#FFFFFF" />
+        <rect x="14" y="3" width="8" height="1" fill="#FFFFFF" />
+        <rect x="4" y="4" width="4" height="1" fill="#FFFFFF" />
+        <rect x="10" y="4" width="2" height="1" fill="#FFFFFF" />
+        <rect x="14" y="4" width="10" height="1" fill="#FFFFFF" />
+        <rect x="4" y="5" width="10" height="1" fill="#FFFFFF" />
+        <rect x="15" y="5" width="10" height="1" fill="#FFFFFF" />
+        <rect x="3" y="6" width="11" height="1" fill="#FFFFFF" />
+        <rect x="16" y="6" width="10" height="1" fill="#FFFFFF" />
+        <rect x="3" y="7" width="23" height="1" fill="#FFFFFF" />
+        <rect x="6" y="8" width="18" height="1" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       width={width}
-      viewBox="0 0 24 10"
+      viewBox="0 0 32 14"
       shapeRendering="crispEdges"
       aria-hidden="true"
       style={{ display: "block" }}
     >
-      <rect x="6" y="1" width="7" height="1" fill="#D2D2DA" />
-      <rect x="4" y="2" width="11" height="1" fill="#FFFFFF" />
-      <rect x="2" y="3" width="17" height="2" fill="#FFFFFF" />
-      <rect x="1" y="5" width="21" height="2" fill="#FFFFFF" />
-      <rect x="2" y="7" width="19" height="1" fill="#E6E6EE" />
-      <rect x="3" y="8" width="17" height="1" fill="#D2D2DA" />
+      {/* Cool-white pixel shading */}
+      <rect x="10" y="1" width="6" height="1" fill="#C7DCF0" />
+      <rect x="8" y="2" width="10" height="1" fill="#C7DCF0" />
+      <rect x="7" y="3" width="13" height="1" fill="#C7DCF0" />
+      <rect x="6" y="4" width="16" height="2" fill="#C7DCF0" />
+      <rect x="4" y="6" width="20" height="2" fill="#C7DCF0" />
+      <rect x="3" y="8" width="24" height="2" fill="#C7DCF0" />
+      <rect x="2" y="10" width="27" height="2" fill="#C7DCF0" />
+      <rect x="1" y="12" width="30" height="1" fill="#B5D0EA" />
+
+      {/* Pure white billowy body */}
+      <rect x="11" y="1" width="5" height="1" fill="#FFFFFF" />
+      <rect x="10" y="2" width="8" height="1" fill="#FFFFFF" />
+      <rect x="9" y="3" width="11" height="1" fill="#FFFFFF" />
+      <rect x="12" y="4" width="10" height="2" fill="#FFFFFF" />
+      <rect x="7" y="6" width="4" height="2" fill="#FFFFFF" />
+      <rect x="13" y="6" width="11" height="2" fill="#FFFFFF" />
+      <rect x="6" y="8" width="6" height="2" fill="#FFFFFF" />
+      <rect x="13" y="8" width="14" height="2" fill="#FFFFFF" />
+      <rect x="5" y="10" width="24" height="1" fill="#FFFFFF" />
+      <rect x="8" y="11" width="21" height="1" fill="#FFFFFF" />
     </svg>
   );
 }

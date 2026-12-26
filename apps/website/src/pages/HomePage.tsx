@@ -105,10 +105,10 @@ export function HomePage({
       {/* HERO */}
       <section ref={heroRef} className="bg-light hero-section">
         <div className="hero-decor-cloud-left">
-          <PixelCloud width={220} />
+          <PixelCloud width={236} variant="billow" />
         </div>
         <div className="hero-decor-cloud-right">
-          <PixelCloud width={154} />
+          <PixelCloud width={186} variant="ridge" />
         </div>
 
         <div className="hero-decor-critter-left">
