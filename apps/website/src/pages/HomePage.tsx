@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { CursorCharacter, getCharacterById, listCharacters, oneko } from "cursor-critters";
 import { CharacterRosterSection } from "../components/CharacterRosterSection";
+import { HeroCatStack } from "../components/HeroCatStack";
 import {
   OsWindow,
   PixelCloud,
@@ -130,10 +131,7 @@ export function HomePage({
         />
 
         <div className="container hero-inner">
-          <div className="label-box">
-            <span className="label-dot" />
-            <span>react + canvas 2d pixel companions</span>
-          </div>
+          <HeroCatStack />
 
           <h1 className="hero-h1">
             <span className="hero-line-1">CRITTERS</span>
