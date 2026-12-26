@@ -329,7 +329,7 @@ select {
 .label-cats {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
   flex-shrink: 0;
 }
 
@@ -337,6 +337,21 @@ select {
   width: 28px;
   height: 28px;
   image-rendering: pixelated;
+  position: relative;
+}
+
+.label-cats canvas:nth-child(1) {
+  z-index: 3;
+}
+
+.label-cats canvas:nth-child(2) {
+  margin-left: -8px;
+  z-index: 2;
+}
+
+.label-cats canvas:nth-child(3) {
+  margin-left: -8px;
+  z-index: 1;
 }
 
 @media (max-width: 479px) {
@@ -346,13 +361,14 @@ select {
     font-size: 11px;
   }
 
-  .label-cats {
-    gap: 6px;
-  }
-
   .label-cats canvas {
     width: 24px;
     height: 24px;
+  }
+
+  .label-cats canvas:nth-child(2),
+  .label-cats canvas:nth-child(3) {
+    margin-left: -6px;
   }
 }
 
