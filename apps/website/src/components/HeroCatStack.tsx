@@ -2,24 +2,17 @@ import { getCharacterById, oneko } from "cursor-critters";
 import { SpritePreview } from "./SpritePreview";
 
 /**
- * Decorative cascading stack of three sitting pixel-art cats
- * (Oneko in front/top, Calico in middle, Tora in back/bottom).
+ * Row of three small sitting pixel-art cats replacing the green dot inside the hero label box.
  */
 export function HeroCatStack() {
   const calico = getCharacterById("calico") ?? oneko;
   const tora = getCharacterById("tora") ?? oneko;
 
   return (
-    <div className="cat-stack" aria-hidden="true">
-      <div className="cat-stack-item cat-1">
-        <SpritePreview character={oneko} animation="idle" scale={2.5} />
-      </div>
-      <div className="cat-stack-item cat-2">
-        <SpritePreview character={calico} animation="idle" scale={2.5} />
-      </div>
-      <div className="cat-stack-item cat-3">
-        <SpritePreview character={tora} animation="idle" scale={2.5} />
-      </div>
-    </div>
+    <span className="label-cats" aria-hidden="true">
+      <SpritePreview character={oneko} animation="idle" scale={1} />
+      <SpritePreview character={calico} animation="idle" scale={1} />
+      <SpritePreview character={tora} animation="idle" scale={1} />
+    </span>
   );
 }

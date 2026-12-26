@@ -131,7 +131,10 @@ export function HomePage({
         />
 
         <div className="container hero-inner">
-          <HeroCatStack />
+          <div className="label-box">
+            <HeroCatStack />
+            <span>react + canvas 2d pixel companions</span>
+          </div>
 
           <h1 className="hero-h1">
             <span className="hero-line-1">CRITTERS</span>

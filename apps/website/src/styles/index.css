@@ -309,65 +309,50 @@ select {
   padding-bottom: 4px;
 }
 
-/* Three-Cat Cascading Hero Stack */
-.cat-stack {
-  position: relative;
-  width: 148px;
-  height: 108px;
-  margin-inline: auto;
-  pointer-events: none;
-  user-select: none;
+.label-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 6px 18px 6px 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.cat-stack-item {
-  position: absolute;
-  line-height: 0;
+.label-cats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-.cat-stack-item canvas {
-  width: 80px;
-  height: 80px;
+.label-cats canvas {
+  width: 28px;
+  height: 28px;
   image-rendering: pixelated;
-  filter: drop-shadow(3px 3px 0 var(--color-ink));
 }
 
-.cat-stack-item.cat-1 {
-  left: 0;
-  top: 0;
-  z-index: 3;
-}
-
-.cat-stack-item.cat-2 {
-  left: 34px;
-  top: 14px;
-  z-index: 2;
-}
-
-.cat-stack-item.cat-3 {
-  left: 68px;
-  top: 28px;
-  z-index: 1;
-}
-
-@media (max-width: 639px) {
-  .cat-stack {
-    width: 116px;
-    height: 86px;
+@media (max-width: 479px) {
+  .label-box {
+    gap: 10px;
+    padding: 6px 12px;
+    font-size: 11px;
   }
 
-  .cat-stack-item canvas {
-    width: 64px;
-    height: 64px;
+  .label-cats {
+    gap: 6px;
   }
 
-  .cat-stack-item.cat-2 {
-    left: 26px;
-    top: 11px;
-  }
-
-  .cat-stack-item.cat-3 {
-    left: 52px;
-    top: 22px;
+  .label-cats canvas {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -375,7 +360,7 @@ select {
 .hero-section {
   position: relative;
   overflow: clip;
-  padding: 40px 0 64px;
+  padding: 56px 0 64px;
 }
 
 .hero-inner {
@@ -388,7 +373,7 @@ select {
 }
 
 .hero-h1 {
-  margin: 24px 0 0;
+  margin: 44px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
