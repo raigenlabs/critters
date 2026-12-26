@@ -110,6 +110,9 @@ export function HomePage({
         <div className="hero-decor-cloud-right">
           <PixelCloud width={186} variant="ridge" />
         </div>
+        <div className="hero-decor-cloud-center">
+          <PixelCloud width={118} variant="ridge" />
+        </div>
 
         <div className="hero-decor-critter-left">
           <div className="speech-bubble">follow!</div>

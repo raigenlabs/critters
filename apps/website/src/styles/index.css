@@ -486,6 +486,15 @@ select {
   pointer-events: none;
 }
 
+.hero-decor-cloud-center {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .hero-decor-critter-left {
   position: absolute;
   left: 4%;
