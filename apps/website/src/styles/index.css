@@ -1,7 +1,23 @@
 @font-face {
+  font-family: "Geist Pixel";
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "OffBit";
   src: url("/fonts/OffBit-Regular.ttf") format("truetype");
   font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -32,9 +48,9 @@
   --color-reveal-muted: #cccccc;
   --color-reveal-mark: #edd9e4;
 
-  --font-display: "Tiny5", monospace;
+  --font-display: "Geist Pixel", "Tiny5", monospace;
   --font-hero: "OffBit", "Tiny5", monospace;
-  --font-body: "Montserrat", sans-serif;
+  --font-body: "Geist Pixel", "Montserrat", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --radius: 0px;
@@ -617,13 +633,17 @@ select {
 }
 
 .stat-num {
-  font-family: var(--font-display);
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(56px, 6vw, 80px);
   line-height: 1;
 }
 
 .stat-plus {
-  font-family: var(--font-display);
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-synthesis: none;
   font-size: clamp(44px, 5vw, 64px);
   line-height: 1;
   color: var(--color-accent);
@@ -714,6 +734,9 @@ select {
 }
 
 .section-h2.caps {
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-synthesis: none;
   text-transform: uppercase;
   font-size: clamp(48px, 9vw, 132px);
 }
