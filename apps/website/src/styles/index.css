@@ -1,3 +1,15 @@
+@font-face {
+  font-family: "OffBit Outra";
+  src:
+    url("/fonts/OffBit-Outra.woff2") format("woff2"),
+    url("/fonts/OffBit-Outra.woff") format("woff"),
+    url("/fonts/OffBit-Outra.ttf") format("truetype"),
+    url("/fonts/OffBit-Outra.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-bg: #f0f0f0;
   --color-ink: #141414;
@@ -17,6 +29,7 @@
   --color-reveal-mark: #edd9e4;
 
   --font-display: "Tiny5", monospace;
+  --font-hero: "OffBit Outra", "OffBit", "Tiny5", monospace;
   --font-body: "Montserrat", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
@@ -390,10 +403,15 @@ select {
 
 .hero-h1 {
   margin: 44px 0 0;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-synthesis: none;
   text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--color-ink);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
 }
 
 .hero-line-1 {
