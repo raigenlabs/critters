@@ -1,10 +1,16 @@
-# Hero Display Font (`OffBit Outra`)
+# Hero Display Font (`OffBit`)
 
-**OffBit** (Power Type™ Foundry) is a commercial typeface and is not bundled in this open-source repository.
+Sharp-edged **OffBit** TrueType trial fonts extracted from the user-supplied `offbit-font.zip`:
 
-To activate the exact sharp-edged **OffBit Outra** font on the hero headline (`CRITTERS / FOR THE WEB`), place your licensed font file in this directory:
+- `OffBit-Bold.ttf` (extracted from `OffBitTrial-Bold-1.ttf` — sharp 90° square-pixel edges, `font-weight: 700`)
+- `OffBit-Regular.ttf` (extracted from `OffBitTrial-Regular.ttf` — sharp 90° square-pixel edges, `font-weight: 400`)
 
-- `apps/website/public/fonts/OffBit-Outra.woff2` *(preferred)*
-- or `apps/website/public/fonts/OffBit-Outra.ttf` / `OffBit-Outra.otf`
+The `Dot` / `DotBold` (rounded dot-matrix) and `101` / `101Bold` variants were intentionally omitted in favor of the sharp-edged `Regular` / `Bold` cuts.
 
-`@font-face` in `apps/website/src/styles/index.css` will load `/fonts/OffBit-Outra.*` automatically at `font-weight: 700` with crisp pixel rendering (`font-synthesis: none`). Until the file is added, the hero falls back to `Tiny5`.
+## License Notice
+
+Per `Befonts-License.txt` included in the archive:
+- **License:** Personal Use Only
+- **Source:** https://befonts.com/offbit-font.html
+
+For commercial deployment, obtain a commercial webfont license from Power Type™ Foundry.

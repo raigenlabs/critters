@@ -1,10 +1,14 @@
 @font-face {
-  font-family: "OffBit Outra";
-  src:
-    url("/fonts/OffBit-Outra.woff2") format("woff2"),
-    url("/fonts/OffBit-Outra.woff") format("woff"),
-    url("/fonts/OffBit-Outra.ttf") format("truetype"),
-    url("/fonts/OffBit-Outra.otf") format("opentype");
+  font-family: "OffBit";
+  src: url("/fonts/OffBit-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OffBit";
+  src: url("/fonts/OffBit-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -29,7 +33,7 @@
   --color-reveal-mark: #edd9e4;
 
   --font-display: "Tiny5", monospace;
-  --font-hero: "OffBit Outra", "OffBit", "Tiny5", monospace;
+  --font-hero: "OffBit", "Tiny5", monospace;
   --font-body: "Montserrat", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
