@@ -588,24 +588,42 @@ select {
 }
 
 .reveal-paragraph {
-  max-width: 950px;
+  max-width: 980px;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(18px, 2.2vw, 24px);
+  font-size: clamp(20px, 2.5vw, 28px);
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.55;
   text-transform: uppercase;
-  color: var(--color-ink);
-}
-
-.reveal-muted {
   color: var(--color-reveal-muted);
 }
 
-.reveal-mark {
-  background: var(--color-reveal-mark);
-  padding: 0 6px;
-  color: var(--color-ink);
+.reveal-word {
+  display: inline;
+  color: color-mix(in srgb, var(--color-ink) calc(var(--p, 0) * 100%), var(--color-reveal-muted));
+}
+
+.reveal-word.is-highlight {
+  padding: 0 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) calc(var(--p, 0) * 100%),
+    var(--color-reveal-mark)
+  );
+  color: color-mix(in srgb, var(--color-ink) calc(var(--p, 0) * 100%), var(--color-muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word {
+    color: var(--color-ink);
+  }
+
+  .reveal-word.is-highlight {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
 }
 
 /* Stats */

@@ -9,6 +9,7 @@ import {
   PixelSkyline,
 } from "../components/PixelPrimitives";
 import { PlaygroundPanel } from "../components/PlaygroundPanel";
+import { ScrollRevealText, type RevealSegment } from "../components/ScrollRevealText";
 import { SponsorsSection } from "../components/SponsorsSection";
 import { SpritePreview } from "../components/SpritePreview";
 
@@ -22,6 +23,18 @@ interface HomePageProps {
 }
 
 const INSTALL_CMD = "npm install cursor-critters";
+
+const REVEAL_SEGMENTS: readonly RevealSegment[] = [
+  { text: "WANT TO GIVE YOUR WEBSITE A " },
+  { text: "PLAYFUL PIXEL COMPANION", highlight: true },
+  {
+    text: " THAT ACTUALLY WALKS, RUNS AND SLEEPS? THANKS TO OUR UNIVERSAL CANVAS 2D ENGINE, ",
+  },
+  { text: "CRITTERS", highlight: true },
+  { text: " TURNS ANY SPRITE SHEET INTO A LIVING DESKTOP PET THAT " },
+  { text: "CAPTURES EVERY VISITOR", highlight: true },
+  { text: " WITHOUT BLOCKING A SINGLE CLICK BEHIND IT." },
+];
 
 const ENGINE_FEATURES = [
   {
@@ -189,15 +202,7 @@ export function HomePage({
       {/* INTRO REVEAL PARAGRAPH (the cool text below hero!) */}
       <section className="bg-light reveal-section">
         <div className="container">
-          <p className="reveal-paragraph">
-            WANT TO GIVE YOUR WEBSITE A{" "}
-            <span className="reveal-mark">PLAYFUL PIXEL COMPANION</span> THAT ACTUALLY WALKS, RUNS
-            AND SLEEPS?{" "}
-            <span className="reveal-muted">THANKS TO OUR UNIVERSAL CANVAS 2D ENGINE,</span>{" "}
-            <span className="reveal-mark">CRITTERS</span> TURNS ANY SPRITE SHEET INTO A LIVING
-            DESKTOP PET THAT <span className="reveal-mark">CAPTURES EVERY VISITOR</span>{" "}
-            <span className="reveal-muted">WITHOUT BLOCKING A SINGLE CLICK BEHIND IT.</span>
-          </p>
+          <ScrollRevealText segments={REVEAL_SEGMENTS} />
         </div>
       </section>
 
