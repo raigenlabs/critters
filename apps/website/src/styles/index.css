@@ -15,14 +15,6 @@
 }
 
 @font-face {
-  font-family: "Geist Pixel";
-  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "OffBit";
   src: url("/fonts/OffBit-Bold.ttf") format("truetype");
   font-weight: 700;
@@ -48,7 +40,7 @@
   --color-reveal-muted: #cccccc;
   --color-reveal-mark: #edd9e4;
 
-  --font-display: "Geist Pixel", "Tiny5", monospace;
+  --font-display: "Tiny5", monospace;
   --font-hero: "OffBit", "Tiny5", monospace;
   --font-body: "Geist Pixel", "Montserrat", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
