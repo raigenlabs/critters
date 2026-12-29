@@ -146,6 +146,13 @@ export function HomePage({
 
           <p className="hero-subline">PIXELS THAT FOLLOW YOUR CURSOR</p>
 
+          <div className="hero-install-box">
+            <code>$ {INSTALL_CMD}</code>
+            <button type="button" className="px-btn px-btn-sm" onClick={() => void copyInstall()}>
+              {copied ? "copied!" : "copy"}
+            </button>
+          </div>
+
           <div className="hero-actions">
             <button
               type="button"
@@ -165,13 +172,6 @@ export function HomePage({
             >
               <span className="underline">see all critters</span>
               <PixelIcon name="arrow-right" size={18} />
-            </button>
-          </div>
-
-          <div className="hero-install-box">
-            <code>$ {INSTALL_CMD}</code>
-            <button type="button" className="px-btn px-btn-sm" onClick={() => void copyInstall()}>
-              {copied ? "copied!" : "copy"}
             </button>
           </div>
 
