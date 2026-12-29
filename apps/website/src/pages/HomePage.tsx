@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { CursorCharacter, getCharacterById, listCharacters, oneko } from "cursor-critters";
+import { getCharacterById, listCharacters, oneko } from "cursor-critters";
 import { CharacterRosterSection } from "../components/CharacterRosterSection";
 import { HeroCatStack } from "../components/HeroCatStack";
+import { HeroGroupCritters } from "../components/HeroGroupCritters";
 import {
   OsWindow,
   PixelCloud,
@@ -137,14 +138,7 @@ export function HomePage({
           <SpritePreview character={oneko} animation="sleep" scale={3} />
         </div>
 
-        <CursorCharacter
-          character={oneko}
-          behavior="follow"
-          scale={2}
-          speed={1}
-          containerRef={heroRef}
-          initialPosition={{ x: 260, y: 220 }}
-        />
+        <HeroGroupCritters containerRef={heroRef} zIndex={1} />
 
         <div className="container hero-inner">
           <div className="label-box">
