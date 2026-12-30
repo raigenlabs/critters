@@ -49,13 +49,13 @@ export function PixelSkyline({ fill, flip = false }: PixelSkylineProps) {
 }
 
 const PIXEL_FLOWER_PATH =
-  "M14 3h4v1H14zM12 4h8v1H12zM11 5h10v1H11zM11 6h10v1H11zM11 7h10v1H11zM10 8h12v1H10zM5 9h22v1H5zM4 10h24v1H4zM3 11h26v1H3zM3 12h26v1H3zM2 13h28v1H2zM2 14h11v1H2zM19 14h11v1H19zM3 15h10v1H3zM19 15h10v1H19zM3 16h10v1H3zM19 16h10v1H19zM3 17h10v1H3zM19 17h10v1H19zM4 18h9v1H4zM19 18h9v1H19zM6 19h7v1H6zM19 19h7v1H19zM7 20h18v1H7zM6 21h20v1H6zM6 22h20v1H6zM5 23h22v1H5zM6 24h20v1H6zM6 25h20v1H6zM6 26h20v1H6zM7 27h8v1H7zM17 27h8v1H17zM8 28h6v1H8zM18 28h6v1H18z";
+  "M10 0h5v1H10zM9 1h1v1H9zM15 1h1v1H15zM8 2h1v1H8zM16 2h1v1H16zM7 3h1v1H7zM17 3h1v1H17zM7 4h1v1H7zM17 4h1v1H17zM3 5h5v1H3zM17 5h5v1H17zM2 6h1v1H2zM8 6h1v1H8zM16 6h1v1H16zM22 6h1v1H22zM1 7h1v1H1zM8 7h1v1H8zM16 7h1v1H16zM23 7h1v1H23zM0 8h1v1H0zM9 8h1v1H9zM15 8h1v1H15zM24 8h1v1H24zM0 9h1v1H0zM9 9h1v1H9zM12 9h1v1H12zM15 9h1v1H15zM24 9h1v1H24zM0 10h1v1H0zM10 10h5v1H10zM24 10h1v1H24zM0 11h1v1H0zM10 11h1v1H10zM14 11h1v1H14zM24 11h1v1H24zM0 12h1v1H0zM9 12h2v1H9zM14 12h2v1H14zM24 12h1v1H24zM1 13h1v1H1zM8 13h3v1H8zM14 13h3v1H14zM23 13h1v1H23zM2 14h1v1H2zM5 14h3v1H5zM10 14h5v1H10zM17 14h3v1H17zM22 14h1v1H22zM3 15h2v1H3zM12 15h1v1H12zM20 15h2v1H20zM3 16h1v1H3zM12 16h1v1H12zM21 16h1v1H21zM3 17h1v1H3zM12 17h1v1H12zM21 17h1v1H21zM3 18h1v1H3zM12 18h1v1H12zM21 18h1v1H21zM3 19h1v1H3zM12 19h1v1H12zM21 19h1v1H21zM3 20h1v1H3zM12 20h1v1H12zM21 20h1v1H21zM4 21h1v1H4zM12 21h1v1H12zM20 21h1v1H20zM5 22h1v1H5zM11 22h1v1H11zM13 22h1v1H13zM19 22h1v1H19zM6 23h5v1H6zM14 23h5v1H14z";
 
 /**
- * Symmetrical 5-petal stepped pixel-art flower with a hollow square center.
+ * Symmetrical 5-petal stepped pixel-art outline flower (25x24 grid) with a hollow square center.
  */
 export function PixelFlower({
-  size = 160,
+  size = 168,
   color = "#2668E8",
 }: {
   readonly size?: number;
@@ -64,8 +64,8 @@ export function PixelFlower({
   return (
     <svg
       width={size}
-      height={size}
-      viewBox="0 0 32 32"
+      height={Math.round((size * 24) / 25)}
+      viewBox="0 0 25 24"
       shapeRendering="crispEdges"
       aria-hidden="true"
       style={{ display: "block" }}
