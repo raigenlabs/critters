@@ -5,6 +5,8 @@ import {
   createGroupWanderWorld,
   evaluateCatmullRom,
   HERO_GROUP_PROFILES,
+  pickMacroDestination,
+  resizeGroupWanderWorld,
   stepGroupWanderWorld,
   type RectBounds,
 } from "../groupWander";
@@ -170,5 +172,71 @@ describe("groupWander", () => {
 
     expect(Math.abs(w30.leaderCumDist - w60.leaderCumDist)).toBeLessThan(25);
     expect(Math.abs(w60.leaderCumDist - w120.leaderCumDist)).toBeLessThan(15);
+  });
+
+  it("explores left, right, upper, lower, and central regions across the full hero", () => {
+    const bounds = { width: 1200, height: 640 };
+    const world = createGroupWanderWorld(buildTestMembers(), bounds, [], createSeededRandom(314));
+    const leader = world.members[0]!;
+
+    let minX = leader.runtime.x;
+    let maxX = leader.runtime.x;
+    let minY = leader.runtime.y;
+    let maxY = leader.runtime.y;
+    let visitedCenter = false;
+
+    // Simulate ~45 seconds of roaming across the hero.
+    for (let i = 0; i < 2700; i++) {
+      stepGroupWanderWorld(world, 16);
+      minX = Math.min(minX, leader.runtime.x);
+      maxX = Math.max(maxX, leader.runtime.x);
+      minY = Math.min(minY, leader.runtime.y);
+      maxY = Math.max(maxY, leader.runtime.y);
+
+      if (
+        leader.runtime.x > bounds.width * 0.3 &&
+        leader.runtime.x < bounds.width * 0.7 &&
+        leader.runtime.y > bounds.height * 0.25 &&
+        leader.runtime.y < bounds.height * 0.75
+      ) {
+        visitedCenter = true;
+      }
+    }
+
+    expect(minX).toBeLessThan(bounds.width * 0.3);
+    expect(maxX).toBeGreaterThan(bounds.width * 0.65);
+    expect(minY).toBeLessThan(bounds.height * 0.35);
+    expect(maxY).toBeGreaterThan(bounds.height * 0.65);
+    expect(visitedCenter).toBe(true);
+  });
+
+  it("picks distant macro destinations across the 3x3 hero grid and handles resize", () => {
+    const bounds = { width: 1200, height: 640 };
+    const counts = new Array<number>(9).fill(0);
+    const rand = createSeededRandom(2026);
+    const first = pickMacroDestination(
+      { x: 120, y: 520 },
+      bounds,
+      [],
+      36,
+      36,
+      counts,
+      6,
+      rand,
+    );
+
+    expect(first.regionIndex).not.toBe(6);
+    expect(Math.hypot(first.target.x - 120, first.target.y - 520)).toBeGreaterThan(250);
+
+    const world = createGroupWanderWorld(buildTestMembers(), bounds, [], rand);
+    resizeGroupWanderWorld(world, { width: 375, height: 520 }, []);
+    for (const member of world.members) {
+      expect(member.runtime.x).toBeGreaterThanOrEqual(0);
+      expect(member.runtime.x).toBeLessThanOrEqual(375);
+      expect(member.runtime.y).toBeGreaterThanOrEqual(0);
+      expect(member.runtime.y).toBeLessThanOrEqual(520);
+      expect(member.macroTarget.x).toBeLessThanOrEqual(375);
+      expect(member.macroTarget.y).toBeLessThanOrEqual(520);
+    }
   });
 });

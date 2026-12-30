@@ -11,6 +11,7 @@ import {
   createGroupWanderWorld,
   getMemberScale,
   HERO_GROUP_PROFILES,
+  resizeGroupWanderWorld,
   stepGroupWanderWorld,
   type GroupMemberProfile,
   type GroupWanderWorld,
@@ -23,7 +24,7 @@ interface HeroGroupCrittersProps {
 }
 
 const OBSTACLE_SELECTOR =
-  ".label-box, .hero-h1, .hero-subline, .hero-install-box, .hero-actions, .hero-blurb, .hero-decor-critter-left, .hero-decor-critter-right";
+  ".label-box, .hero-install-box, .hero-actions, .hero-decor-critter-left, .hero-decor-critter-right";
 
 const MAX_FRAME_DELTA_MS = 50;
 
@@ -144,8 +145,7 @@ export function HeroGroupCritters({ containerRef, zIndex = 1 }: HeroGroupCritter
         ctx.imageSmoothingEnabled = false;
       }
 
-      world.bounds = { width: safeW, height: safeH };
-      world.obstacles = measureObstacles(container);
+      resizeGroupWanderWorld(world, { width: safeW, height: safeH }, measureObstacles(container));
     };
 
     const renderFrame = (deltaMs: number): void => {
