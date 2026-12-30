@@ -6,6 +6,7 @@ import { HeroGroupCritters } from "../components/HeroGroupCritters";
 import {
   OsWindow,
   PixelCloud,
+  PixelFlower,
   PixelIcon,
   PixelSkyline,
 } from "../components/PixelPrimitives";
@@ -204,6 +205,9 @@ export function HomePage({
 
       {/* STATS */}
       <section className="bg-light stats-section">
+        <div className="stats-decor-flower" aria-hidden="true">
+          <PixelFlower size={168} color="#2668E8" />
+        </div>
         <div className="container">
           <div className="stats-grid">
             <div className="stat-item">

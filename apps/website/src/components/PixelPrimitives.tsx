@@ -48,6 +48,33 @@ export function PixelSkyline({ fill, flip = false }: PixelSkylineProps) {
   );
 }
 
+const PIXEL_FLOWER_PATH =
+  "M14 3h4v1H14zM12 4h8v1H12zM11 5h10v1H11zM11 6h10v1H11zM11 7h10v1H11zM10 8h12v1H10zM5 9h22v1H5zM4 10h24v1H4zM3 11h26v1H3zM3 12h26v1H3zM2 13h28v1H2zM2 14h11v1H2zM19 14h11v1H19zM3 15h10v1H3zM19 15h10v1H19zM3 16h10v1H3zM19 16h10v1H19zM3 17h10v1H3zM19 17h10v1H19zM4 18h9v1H4zM19 18h9v1H19zM6 19h7v1H6zM19 19h7v1H19zM7 20h18v1H7zM6 21h20v1H6zM6 22h20v1H6zM5 23h22v1H5zM6 24h20v1H6zM6 25h20v1H6zM6 26h20v1H6zM7 27h8v1H7zM17 27h8v1H17zM8 28h6v1H8zM18 28h6v1H18z";
+
+/**
+ * Symmetrical 5-petal stepped pixel-art flower with a hollow square center.
+ */
+export function PixelFlower({
+  size = 160,
+  color = "#2668E8",
+}: {
+  readonly size?: number;
+  readonly color?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      style={{ display: "block" }}
+    >
+      <path fill={color} d={PIXEL_FLOWER_PATH} />
+    </svg>
+  );
+}
+
 /**
  * Custom square-grid pixel icons (zero rounded corners, zero outline icon libraries).
  */

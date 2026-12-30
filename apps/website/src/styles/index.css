@@ -667,11 +667,14 @@ select {
 
 /* Stats */
 .stats-section {
-  padding: 40px 0 80px;
+  padding: 48px 0 88px;
   position: relative;
+  overflow: clip;
 }
 
 .stats-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
@@ -698,24 +701,32 @@ select {
 .stat-num-row {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 8px;
 }
 
 .stat-num {
   font-family: var(--font-hero);
   font-weight: 700;
   font-synthesis: none;
-  font-size: clamp(56px, 6vw, 80px);
-  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(68px, 7.2vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .stat-plus {
   font-family: var(--font-hero);
   font-weight: 700;
   font-synthesis: none;
-  font-size: clamp(44px, 5vw, 64px);
-  line-height: 1;
+  font-size: clamp(46px, 4.8vw, 64px);
+  line-height: 0.92;
   color: var(--color-accent);
+  display: inline-block;
+  transform: translateY(-0.04em);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .stat-label {
@@ -723,6 +734,51 @@ select {
   font-size: 16px;
   font-weight: 600;
   line-height: 20px;
+}
+
+.stats-decor-flower {
+  position: absolute;
+  right: -42px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stats-decor-flower svg {
+  transform-origin: 50% 50%;
+  animation: stats-flower-spin 22s linear infinite;
+}
+
+@keyframes stats-flower-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1120px) {
+  .stats-decor-flower {
+    right: -54px;
+    transform: translateY(-50%) scale(0.82);
+  }
+}
+
+@media (max-width: 767px) {
+  .stats-decor-flower {
+    right: -44px;
+    top: 24px;
+    transform: scale(0.68);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-decor-flower svg {
+    animation: none;
+  }
 }
 
 /* Crossed Ribbon Marquees */
