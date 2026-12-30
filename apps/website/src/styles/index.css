@@ -604,6 +604,11 @@ select {
   color: color-mix(in srgb, var(--color-ink) calc(var(--p, 0) * 100%), var(--color-reveal-muted));
 }
 
+.reveal-sprite-group {
+  display: inline;
+  white-space: nowrap;
+}
+
 .reveal-inline-critter {
   display: inline-block;
   position: relative;

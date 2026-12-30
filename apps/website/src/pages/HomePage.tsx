@@ -26,19 +26,17 @@ interface HomePageProps {
 const INSTALL_CMD = "npm install cursor-critters";
 
 const REVEAL_SEGMENTS: readonly RevealSegment[] = [
-  { text: "WANT TO GIVE YOUR WEBSITE A " },
-  { text: "PLAYFUL PIXEL COMPANION", highlight: true },
-  { sprite: { character: gojo, animation: "float", frameIndex: 0 } },
-  {
-    text: "THAT ACTUALLY WALKS, RUNS AND SLEEPS? THANKS TO OUR UNIVERSAL CANVAS 2D ENGINE, ",
-  },
-  { text: "CRITTERS", highlight: true },
-  { sprite: { character: luffy, animation: "idle", frameIndex: 0 } },
-  { text: "TURNS ANY SPRITE SHEET INTO A LIVING DESKTOP PET THAT " },
-  { text: "CAPTURES EVERY VISITOR", highlight: true },
-  { text: " WITHOUT BLOCKING A SINGLE " },
-  { sprite: { character: tanjiro, animation: "happy", frameIndex: 0 } },
-  { text: "CLICK BEHIND IT." },
+  { text: "GIVE YOUR WEBSITE A " },
+  { sprite: { character: gojo, animation: "float", frameIndex: 0, aspect: 36 / 47 } },
+  { text: "PIXEL COMPANION", highlight: true },
+  { text: ". CRITTERS BRINGS " },
+  { text: "SPRITE SHEETS TO LIFE", highlight: true },
+  { text: "—PETS THAT " },
+  { sprite: { character: luffy, animation: "idle", frameIndex: 0, aspect: 52 / 103 } },
+  { text: "WALK, RUN AND SLEEP", highlight: true },
+  { text: ", POWERED BY ONE CANVAS 2D ENGINE THAT NEVER GETS IN " },
+  { sprite: { character: tanjiro, animation: "happy", frameIndex: 0, aspect: 69 / 104 } },
+  { text: "YOUR WAY." },
 ];
 
 const ENGINE_FEATURES = [

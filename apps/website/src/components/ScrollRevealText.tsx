@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   defaultSpriteLoader,
   extractFrameRect,
@@ -11,6 +11,7 @@ export interface RevealSprite {
   readonly character: CharacterConfig;
   readonly animation: AnimationName;
   readonly frameIndex?: number;
+  readonly aspect?: number;
 }
 
 export interface RevealSegment {
@@ -90,9 +91,16 @@ function measureOpaqueBounds(
   };
 }
 
-function StaticInlineSprite({ character, animation, frameIndex = 0 }: RevealSprite) {
+function StaticInlineSprite({
+  character,
+  animation,
+  frameIndex = 0,
+  aspect: initialAspect,
+}: RevealSprite) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [aspect, setAspect] = useState<number>(character.frameWidth / character.frameHeight);
+  const [aspect, setAspect] = useState<number>(
+    initialAspect ?? character.frameWidth / character.frameHeight,
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -295,27 +303,64 @@ export function ScrollRevealText({ segments, className = "" }: ScrollRevealTextP
 
   return (
     <p ref={paragraphRef} className={`reveal-paragraph ${className}`}>
-      {tokens.map((token, idx) => {
-        if (token.kind === "sprite") {
-          return <StaticInlineSprite key={token.key} {...token.sprite} />;
+      {(() => {
+        const nodes: ReactNode[] = [];
+        for (let idx = 0; idx < tokens.length; idx++) {
+          const token = tokens[idx]!;
+          const next = tokens[idx + 1];
+          const after = tokens[idx + 2];
+
+          if (token.kind === "word" && next?.kind === "sprite" && after?.kind === "word") {
+            nodes.push(
+              <Fragment key={`grp-${token.key}`}>
+                <span className="reveal-sprite-group">
+                  <span
+                    ref={(node) => {
+                      wordRefs.current[token.wordIndex] = node;
+                    }}
+                    className={`reveal-word ${token.highlight ? "is-highlight" : ""}`}
+                  >
+                    {token.word}
+                  </span>
+                  <StaticInlineSprite {...next.sprite} />
+                  <span
+                    ref={(node) => {
+                      wordRefs.current[after.wordIndex] = node;
+                    }}
+                    className={`reveal-word ${after.highlight ? "is-highlight" : ""}`}
+                  >
+                    {after.word}
+                  </span>
+                </span>
+                {after.trailingSpace}
+              </Fragment>,
+            );
+            idx += 2;
+            continue;
+          }
+
+          if (token.kind === "sprite") {
+            nodes.push(<StaticInlineSprite key={token.key} {...token.sprite} />);
+            continue;
+          }
+
+          const nextIsSprite = next?.kind === "sprite";
+          nodes.push(
+            <Fragment key={token.key}>
+              <span
+                ref={(node) => {
+                  wordRefs.current[token.wordIndex] = node;
+                }}
+                className={`reveal-word ${token.highlight ? "is-highlight" : ""}`}
+              >
+                {token.word}
+              </span>
+              {nextIsSprite ? "" : token.trailingSpace}
+            </Fragment>,
+          );
         }
-
-        const nextIsSprite = tokens[idx + 1]?.kind === "sprite";
-
-        return (
-          <Fragment key={token.key}>
-            <span
-              ref={(node) => {
-                wordRefs.current[token.wordIndex] = node;
-              }}
-              className={`reveal-word ${token.highlight ? "is-highlight" : ""}`}
-            >
-              {token.word}
-            </span>
-            {nextIsSprite ? "" : token.trailingSpace}
-          </Fragment>
-        );
-      })}
+        return nodes;
+      })()}
     </p>
   );
 }
