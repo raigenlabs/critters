@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   defaultSpriteLoader,
   extractFrameRect,
@@ -43,8 +43,56 @@ function clamp01(v: number): number {
   return Math.min(1, Math.max(0, v));
 }
 
+function measureOpaqueBounds(
+  img: HTMLImageElement,
+  sx: number,
+  sy: number,
+  sw: number,
+  sh: number,
+): { x: number; y: number; width: number; height: number } {
+  const probe = document.createElement("canvas");
+  probe.width = sw;
+  probe.height = sh;
+  const pCtx = probe.getContext("2d", { willReadFrequently: true });
+  if (!pCtx) {
+    return { x: 0, y: 0, width: sw, height: sh };
+  }
+
+  pCtx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  const { data } = pCtx.getImageData(0, 0, sw, sh);
+
+  let minX = sw;
+  let minY = sh;
+  let maxX = -1;
+  let maxY = -1;
+
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      const alpha = data[(y * sw + x) * 4 + 3] ?? 0;
+      if (alpha > 10) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  if (maxX < minX || maxY < minY) {
+    return { x: 0, y: 0, width: sw, height: sh };
+  }
+
+  return {
+    x: minX,
+    y: minY,
+    width: maxX - minX + 1,
+    height: maxY - minY + 1,
+  };
+}
+
 function StaticInlineSprite({ character, animation, frameIndex = 0 }: RevealSprite) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [aspect, setAspect] = useState<number>(character.frameWidth / character.frameHeight);
 
   useEffect(() => {
     let cancelled = false;
@@ -61,36 +109,41 @@ function StaticInlineSprite({ character, animation, frameIndex = 0 }: RevealSpri
         const frames = clip?.frames ?? [0];
         const frame = frames[frameIndex % frames.length] ?? 0;
         const rect = extractFrameRect(character, frame, clip?.flipX ?? false, img.naturalWidth);
+        const trim = measureOpaqueBounds(img, rect.sx, rect.sy, rect.sw, rect.sh);
 
-        ctx.clearRect(0, 0, character.frameWidth, character.frameHeight);
+        canvas.width = trim.width;
+        canvas.height = trim.height;
+        setAspect(trim.width / Math.max(1, trim.height));
+
+        ctx.clearRect(0, 0, trim.width, trim.height);
         ctx.imageSmoothingEnabled = false;
         if (rect.flipX) {
           ctx.save();
-          ctx.translate(character.frameWidth, 0);
+          ctx.translate(trim.width, 0);
           ctx.scale(-1, 1);
           ctx.drawImage(
             img,
-            rect.sx,
-            rect.sy,
-            rect.sw,
-            rect.sh,
+            rect.sx + trim.x,
+            rect.sy + trim.y,
+            trim.width,
+            trim.height,
             0,
             0,
-            character.frameWidth,
-            character.frameHeight,
+            trim.width,
+            trim.height,
           );
           ctx.restore();
         } else {
           ctx.drawImage(
             img,
-            rect.sx,
-            rect.sy,
-            rect.sw,
-            rect.sh,
+            rect.sx + trim.x,
+            rect.sy + trim.y,
+            trim.width,
+            trim.height,
             0,
             0,
-            character.frameWidth,
-            character.frameHeight,
+            trim.width,
+            trim.height,
           );
         }
       })
@@ -104,7 +157,11 @@ function StaticInlineSprite({ character, animation, frameIndex = 0 }: RevealSpri
   }, [character, animation, frameIndex]);
 
   return (
-    <span className="reveal-inline-critter" aria-hidden="true">
+    <span
+      className="reveal-inline-critter"
+      style={{ "--sprite-aspect": aspect.toFixed(4) } as CSSProperties}
+      aria-hidden="true"
+    >
       <canvas
         ref={canvasRef}
         width={character.frameWidth}
@@ -238,14 +295,12 @@ export function ScrollRevealText({ segments, className = "" }: ScrollRevealTextP
 
   return (
     <p ref={paragraphRef} className={`reveal-paragraph ${className}`}>
-      {tokens.map((token) => {
+      {tokens.map((token, idx) => {
         if (token.kind === "sprite") {
-          return (
-            <Fragment key={token.key}>
-              <StaticInlineSprite {...token.sprite} />{" "}
-            </Fragment>
-          );
+          return <StaticInlineSprite key={token.key} {...token.sprite} />;
         }
+
+        const nextIsSprite = tokens[idx + 1]?.kind === "sprite";
 
         return (
           <Fragment key={token.key}>
@@ -257,7 +312,7 @@ export function ScrollRevealText({ segments, className = "" }: ScrollRevealTextP
             >
               {token.word}
             </span>
-            {token.trailingSpace}
+            {nextIsSprite ? "" : token.trailingSpace}
           </Fragment>
         );
       })}

@@ -588,12 +588,13 @@ select {
 }
 
 .reveal-paragraph {
-  max-width: 980px;
+  --reveal-sprite-h: 1.95em;
+  max-width: 1020px;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(20px, 2.5vw, 28px);
+  font-size: clamp(21px, 2.7vw, 30px);
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.62;
   text-transform: uppercase;
   color: var(--color-reveal-muted);
 }
@@ -604,22 +605,36 @@ select {
 }
 
 .reveal-inline-critter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: -0.26em;
-  width: 1.55em;
-  height: 1.55em;
-  margin: 0 0.14em;
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  width: calc(var(--sprite-aspect, 0.65) * var(--reveal-sprite-h));
+  height: 1em;
+  margin: 0 0.24em;
   pointer-events: none;
   user-select: none;
 }
 
 .reveal-inline-canvas {
+  position: absolute;
+  left: 0;
+  top: 0.36em;
+  transform: translateY(-50%);
   width: 100%;
-  height: 100%;
+  height: var(--reveal-sprite-h);
   display: block;
   image-rendering: pixelated;
+}
+
+@media (max-width: 640px) {
+  .reveal-paragraph {
+    --reveal-sprite-h: 1.78em;
+    line-height: 1.56;
+  }
+
+  .reveal-inline-critter {
+    margin: 0 0.2em;
+  }
 }
 
 .reveal-word.is-highlight {
