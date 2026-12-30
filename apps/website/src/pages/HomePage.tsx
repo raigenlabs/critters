@@ -129,13 +129,13 @@ export function HomePage({
         </div>
 
         <div className="hero-decor-critter-left">
-          <div className="speech-bubble">follow!</div>
-          <SpritePreview character={guts} animation="sleeping" frameIndex={1} scale={0.75} />
+          <div className="speech-bubble">ZZZ</div>
+          <SpritePreview character={guts} animation="sleeping" frameIndex={1} scale={1.25} />
         </div>
 
         <div className="hero-decor-critter-right">
-          <div className="speech-bubble">Hi!</div>
-          <SpritePreview character={tanjiro} animation="wave" scale={0.75} />
+          <div className="speech-bubble">HELLO</div>
+          <SpritePreview character={tanjiro} animation="wave" scale={1.25} />
         </div>
 
         <HeroGroupCritters containerRef={heroRef} zIndex={1} />
