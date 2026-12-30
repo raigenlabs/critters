@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { getCharacterById, listCharacters, oneko } from "cursor-critters";
+import { getCharacterById, gojo, listCharacters, luffy, oneko, tanjiro } from "cursor-critters";
 import { CharacterRosterSection } from "../components/CharacterRosterSection";
 import { HeroCatStack } from "../components/HeroCatStack";
 import { HeroGroupCritters } from "../components/HeroGroupCritters";
@@ -28,13 +28,19 @@ const INSTALL_CMD = "npm install cursor-critters";
 const REVEAL_SEGMENTS: readonly RevealSegment[] = [
   { text: "WANT TO GIVE YOUR WEBSITE A " },
   { text: "PLAYFUL PIXEL COMPANION", highlight: true },
+  { text: " " },
+  { sprite: { character: gojo, animation: "float", frameIndex: 0 } },
   {
-    text: " THAT ACTUALLY WALKS, RUNS AND SLEEPS? THANKS TO OUR UNIVERSAL CANVAS 2D ENGINE, ",
+    text: "THAT ACTUALLY WALKS, RUNS AND SLEEPS? THANKS TO OUR UNIVERSAL CANVAS 2D ENGINE, ",
   },
   { text: "CRITTERS", highlight: true },
-  { text: " TURNS ANY SPRITE SHEET INTO A LIVING DESKTOP PET THAT " },
+  { text: " " },
+  { sprite: { character: luffy, animation: "hatAdjust", frameIndex: 0 } },
+  { text: "TURNS ANY SPRITE SHEET INTO A LIVING DESKTOP PET THAT " },
   { text: "CAPTURES EVERY VISITOR", highlight: true },
-  { text: " WITHOUT BLOCKING A SINGLE CLICK BEHIND IT." },
+  { text: " WITHOUT BLOCKING A SINGLE " },
+  { sprite: { character: tanjiro, animation: "happy", frameIndex: 0 } },
+  { text: "CLICK BEHIND IT." },
 ];
 
 const ENGINE_FEATURES = [

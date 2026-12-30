@@ -603,6 +603,25 @@ select {
   color: color-mix(in srgb, var(--color-ink) calc(var(--p, 0) * 100%), var(--color-reveal-muted));
 }
 
+.reveal-inline-critter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.26em;
+  width: 1.55em;
+  height: 1.55em;
+  margin: 0 0.14em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reveal-inline-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
 .reveal-word.is-highlight {
   padding: 0 5px;
   box-decoration-break: clone;
