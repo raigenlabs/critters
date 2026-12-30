@@ -31,6 +31,13 @@ export function PlaygroundPanel({
   const [clicks, setClicks] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
 
+  const initialPos = useMemo(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 640) {
+      return { x: 130, y: 135 };
+    }
+    return { x: 240, y: 185 };
+  }, []);
+
   const availableAnimations = useMemo(
     () => Object.keys(activeCharacter.animations),
     [activeCharacter],
@@ -65,9 +72,9 @@ export function App() {
   };
 
   return (
-    <OsWindow title="playground.exe" variant="dark">
+    <OsWindow title="playground.exe" variant="dark" className="pg-window">
       <div className="playground-grid">
-        <div>
+        <div className="pg-controls">
           <div className="pg-control-group">
             <label className="pg-label" htmlFor="pg-character">
               <span>character</span>
@@ -117,7 +124,7 @@ export function App() {
             <label className="pg-label" htmlFor="pg-animation">
               <span>animation preview</span>
             </label>
-            <div style={{ display: "flex", gap: "8px" }}>
+            <div className="pg-anim-row">
               <select
                 id="pg-animation"
                 className="pg-select"
@@ -137,7 +144,7 @@ export function App() {
               {previewAnimation && (
                 <button
                   type="button"
-                  className="px-btn px-btn-sm"
+                  className="px-btn px-btn-sm pg-replay-btn"
                   onClick={() => setPreviewKey((k) => k + 1)}
                 >
                   replay
@@ -153,13 +160,13 @@ export function App() {
             </label>
             <input
               id="pg-scale"
+              className="pg-range"
               type="range"
               min={0.5}
               max={6}
               step={0.1}
               value={scale}
               onChange={(e) => setScale(Number(e.target.value))}
-              style={{ width: "100%" }}
             />
           </div>
 
@@ -170,13 +177,13 @@ export function App() {
             </label>
             <input
               id="pg-speed"
+              className="pg-range"
               type="range"
               min={0.3}
               max={3}
               step={0.1}
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
-              style={{ width: "100%" }}
             />
           </div>
 
@@ -187,21 +194,22 @@ export function App() {
             </label>
             <input
               id="pg-idle"
+              className="pg-range"
               type="range"
               min={1000}
               max={8000}
               step={500}
               value={idleTimeout}
               onChange={(e) => setIdleTimeout(Number(e.target.value))}
-              style={{ width: "100%" }}
             />
           </div>
 
-          <div className="pg-control-group" style={{ marginBottom: 0 }}>
-            <label className="pg-label" htmlFor="pg-enabled" style={{ marginBottom: 0 }}>
+          <div className="pg-control-group pg-control-group--last">
+            <label className="pg-label pg-toggle" htmlFor="pg-enabled">
               <span>enabled</span>
               <input
                 id="pg-enabled"
+                className="pg-checkbox"
                 type="checkbox"
                 checked={enabled}
                 onChange={(e) => setEnabled(e.target.checked)}
@@ -210,19 +218,11 @@ export function App() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div className="pg-stage">
           <div ref={arenaRef} className="pg-arena">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                fontFamily: "var(--font-mono)",
-                fontSize: "12px",
-                fontWeight: 700,
-              }}
-            >
+            <div className="pg-arena-header">
               <span>ARENA — move cursor inside or click {activeCharacter.name}</span>
-              <span>clicks: {clicks}</span>
+              <span className="pg-arena-clicks">clicks: {clicks}</span>
             </div>
 
             <CursorCharacter
@@ -236,23 +236,14 @@ export function App() {
               idleTimeout={idleTimeout}
               enabled={enabled}
               containerRef={arenaRef}
-              initialPosition={{ x: 240, y: 185 }}
+              initialPosition={initialPos}
               onCharacterClick={() => setClicks((c) => c + 1)}
             />
           </div>
 
-          <div>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: "8px",
-              }}
-            >
-              <span className="px-font" style={{ fontSize: "18px" }}>
-                react usage
-              </span>
+          <div className="pg-code-panel">
+            <div className="pg-code-header">
+              <span className="px-font pg-code-title">react usage</span>
               <button type="button" className="px-btn px-btn-sm" onClick={() => void copyCode()}>
                 {copied ? "copied!" : "copy code"}
               </button>

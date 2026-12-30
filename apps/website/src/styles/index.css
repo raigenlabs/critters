@@ -881,6 +881,8 @@ select {
   background: var(--color-surface);
   border: var(--border);
   box-shadow: var(--shadow-lg);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .os-titlebar {
@@ -888,6 +890,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 0 12px;
   border-bottom: var(--border);
 }
@@ -906,23 +909,30 @@ select {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .os-title-square {
   width: 12px;
   height: 12px;
   border: 2px solid currentColor;
+  flex-shrink: 0;
 }
 
 .os-title-text {
   font-family: var(--font-display);
   font-size: 15px;
   line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .os-win-btns {
   display: flex;
   gap: 7px;
+  flex-shrink: 0;
 }
 
 .os-win-btn {
@@ -1030,8 +1040,26 @@ select {
   flex-wrap: wrap;
 }
 
+.split-header > * {
+  min-width: 0;
+}
+
 .split-header .section-lead {
   max-width: 430px;
+}
+
+@media (max-width: 640px) {
+  .pink-section {
+    padding: 64px 0 72px;
+  }
+
+  .split-header {
+    gap: 16px;
+  }
+
+  .split-header .section-lead {
+    max-width: 100%;
+  }
 }
 
 .accordion-list {
@@ -1535,16 +1563,46 @@ select {
 }
 
 /* Playground Controls & Arena */
+.pg-window .os-body {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .pg-window .os-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pg-window .os-body {
+    padding: 12px;
+  }
+}
+
 .playground-grid {
   display: grid;
-  grid-template-columns: 330px 1fr;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
 
+.pg-controls,
+.pg-stage,
+.pg-code-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pg-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 @media (max-width: 960px) {
   .playground-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
@@ -1552,9 +1610,16 @@ select {
   margin-bottom: 16px;
 }
 
+.pg-control-group--last {
+  margin-bottom: 0;
+}
+
 .pg-label {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1565,6 +1630,8 @@ select {
 .pg-input,
 .pg-select {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 44px;
   background: var(--color-surface);
   color: var(--color-ink);
@@ -1574,9 +1641,50 @@ select {
   font-size: 13px;
 }
 
+.pg-anim-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.pg-anim-row .pg-select {
+  flex: 1 1 180px;
+}
+
+.pg-replay-btn {
+  flex-shrink: 0;
+}
+
+.pg-range {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.pg-toggle {
+  margin-bottom: 0;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.pg-checkbox {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 .pg-arena {
   position: relative;
-  min-height: 380px;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(260px, 42vw, 380px);
   background-color: var(--color-bg);
   background-image:
     linear-gradient(var(--color-grid) 1px, transparent 1px),
@@ -1587,15 +1695,59 @@ select {
   padding: 14px;
 }
 
+.pg-arena-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pg-arena-clicks {
+  white-space: nowrap;
+}
+
+.pg-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pg-code-title {
+  font-size: 18px;
+}
+
 .code-block {
+  width: 100%;
+  max-width: 100%;
   background: var(--color-ink);
   color: var(--color-surface);
   border: var(--border);
   padding: 16px;
   font-family: var(--font-mono);
   font-size: 13px;
+  line-height: 1.55;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 0;
+}
+
+@media (max-width: 640px) {
+  .pg-arena {
+    padding: 12px;
+  }
+
+  .code-block {
+    padding: 12px;
+    font-size: 12px;
+  }
 }
 
 /* Footer */
