@@ -206,7 +206,7 @@ export function HomePage({
       {/* STATS */}
       <section className="bg-light stats-section">
         <div className="stats-decor-flower" aria-hidden="true">
-          <PixelFlower size={168} color="#2668E8" />
+          <PixelFlower size={420} color="#2668E8" />
         </div>
         <div className="container">
           <div className="stats-grid">
@@ -224,7 +224,7 @@ export function HomePage({
               </div>
               <div className="stat-label">directional walk &amp; run gaits</div>
             </div>
-            <div className="stat-item raised">
+            <div className="stat-item">
               <div className="stat-num-row">
                 <span className="stat-num">0</span>
                 <span className="stat-plus">+</span>
