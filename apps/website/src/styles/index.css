@@ -1068,8 +1068,28 @@ select {
 }
 
 .accordion-row {
+  position: relative;
+  overflow: hidden;
   border-bottom: var(--border);
-  padding: 24px 0;
+  padding: 24px 16px;
+}
+
+.accordion-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.accordion-main,
+.accordion-extra {
+  position: relative;
+  z-index: 1;
 }
 
 .accordion-main {
@@ -1077,6 +1097,11 @@ select {
   grid-template-columns: 72px 1.2fr 1fr 48px;
   gap: 24px;
   align-items: center;
+}
+
+.accordion-desc-mobile {
+  display: none;
+  margin: 0;
 }
 
 @media (max-width: 1023px) {
@@ -1087,6 +1112,16 @@ select {
   .accordion-desc-desktop {
     display: none;
   }
+  .accordion-desc-mobile {
+    display: block;
+    width: 100%;
+  }
+}
+
+.accordion-num,
+.accordion-title,
+.accordion-desc {
+  transition: color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .accordion-num {
@@ -1111,10 +1146,21 @@ select {
   width: 48px;
   height: 48px;
   background: var(--color-surface);
+  color: var(--color-ink);
   border: var(--border);
   display: grid;
   place-items: center;
   cursor: pointer;
+  transition:
+    background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-toggle:focus-visible,
+.accordion-extra .px-text-link:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 2px;
 }
 
 .accordion-extra {
@@ -1127,9 +1173,69 @@ select {
   flex-wrap: wrap;
 }
 
+.accordion-extra .px-text-link {
+  transition: color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (max-width: 1023px) {
   .accordion-extra {
     padding-left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+.accordion-row.is-open::before {
+  transform: scaleX(1);
+}
+
+.accordion-row.is-open .accordion-num,
+.accordion-row.is-open .accordion-desc {
+  color: var(--color-on-dark);
+}
+
+.accordion-row.is-open .accordion-title,
+.accordion-row.is-open .accordion-extra .px-text-link {
+  color: var(--color-surface);
+}
+
+.accordion-row.is-open .accordion-toggle {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border-color: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .accordion-row:hover::before {
+    transform: scaleX(1);
+  }
+
+  .accordion-row:hover .accordion-num,
+  .accordion-row:hover .accordion-desc {
+    color: var(--color-on-dark);
+  }
+
+  .accordion-row:hover .accordion-title,
+  .accordion-row:hover .accordion-extra .px-text-link {
+    color: var(--color-surface);
+  }
+
+  .accordion-row:hover .accordion-toggle {
+    background: var(--color-ink);
+    color: var(--color-surface);
+    border-color: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-row::before,
+  .accordion-num,
+  .accordion-title,
+  .accordion-desc,
+  .accordion-toggle,
+  .accordion-extra .px-text-link {
+    transition: none;
   }
 }
 
@@ -1143,6 +1249,7 @@ select {
   height: 34px;
   padding: 0 13px;
   background: var(--color-surface);
+  color: var(--color-ink);
   border: var(--border);
   display: inline-flex;
   align-items: center;

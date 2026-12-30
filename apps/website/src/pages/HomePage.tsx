@@ -87,7 +87,7 @@ export function HomePage({
 }: HomePageProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const [copied, setCopied] = useState(false);
-  const [openRow, setOpenRow] = useState<string>("01");
+  const [openRow, setOpenRow] = useState<string | null>(null);
 
   const characters = listCharacters();
   const pikachu = getCharacterById("pikachu") ?? oneko;
@@ -368,7 +368,7 @@ export function HomePage({
             {ENGINE_FEATURES.map((row) => {
               const isOpen = openRow === row.num;
               return (
-                <div key={row.num} className="accordion-row">
+                <div key={row.num} className={`accordion-row ${isOpen ? "is-open" : ""}`}>
                   <div className="accordion-main">
                     <span className="accordion-num">{row.num}</span>
                     <span className="accordion-title">{row.title}</span>
@@ -378,13 +378,14 @@ export function HomePage({
                       className="accordion-toggle"
                       aria-expanded={isOpen}
                       aria-label={`Toggle ${row.title}`}
-                      onClick={() => setOpenRow(isOpen ? "" : row.num)}
+                      onClick={() => setOpenRow(isOpen ? null : row.num)}
                     >
-                      <PixelIcon name={isOpen ? "close" : "plus"} size={20} />
+                      <PixelIcon name={isOpen ? "close" : "plus"} size={20} color="currentColor" />
                     </button>
                   </div>
                   {isOpen && (
                     <div className="accordion-extra">
+                      <p className="accordion-desc accordion-desc-mobile">{row.desc}</p>
                       <div className="chip-row">
                         {row.chips.map((c) => (
                           <span key={c} className="px-chip">
@@ -398,7 +399,7 @@ export function HomePage({
                         onClick={() => onNavigate("docs")}
                       >
                         <span className="underline">read docs</span>
-                        <PixelIcon name="arrow-right" size={18} />
+                        <PixelIcon name="arrow-right" size={18} color="currentColor" />
                       </button>
                     </div>
                   )}
