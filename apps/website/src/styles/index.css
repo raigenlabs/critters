@@ -31,7 +31,7 @@
   --color-green: #45bf4b;
   --color-green-light: #b4eba7;
   --color-grid: #e2e2e2;
-  --color-dot: rgba(20, 20, 20, 0.08);
+  --color-dot: rgba(20, 20, 20, 0.05);
   --color-muted: #555555;
   --color-on-dark: #c4c4c4;
   --color-footer-body: #aeaeae;
@@ -117,11 +117,11 @@ select {
 .bg-pink {
   background-color: var(--color-accent);
   background-image: conic-gradient(
-    from 90deg at 4px 4px,
+    at 2px 2px,
     transparent 270deg,
     var(--color-dot) 0
   );
-  background-size: 16px 16px;
+  background-size: 18px 18px;
   color: var(--color-ink);
 }
 
