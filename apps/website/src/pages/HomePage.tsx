@@ -95,7 +95,6 @@ export function HomePage({
   const luffy = getCharacterById("luffy") ?? oneko;
   const tanjiro = getCharacterById("tanjiro") ?? oneko;
   const guts = getCharacterById("guts") ?? oneko;
-  const gojo = getCharacterById("gojo") ?? oneko;
 
   const copyInstall = async () => {
     try {
@@ -481,73 +480,92 @@ export function HomePage({
 
       <PixelSkyline from="#F0F0F0" to="#141414" />
 
-      {/* DARK SECTION: HOW IT WORKS ("from sprite to critter") */}
+      {/* DARK SECTION: HOW IT WORKS (user installation & integration journey) */}
       <section className="bg-dark process-section">
         <div className="container">
           <div className="eyebrow">how it works</div>
           <h2 className="section-h2" style={{ color: "var(--color-surface)" }}>
-            from sprite to <span style={{ color: "var(--color-green)" }}>critter</span>
+            zero to <span style={{ color: "var(--color-green)" }}>critter</span>
           </h2>
           <p className="section-lead" style={{ color: "var(--color-on-dark)", maxWidth: "560px" }}>
-            Adding a new character follows four clean steps. No engine forks, no boilerplate.
+            Pick a companion, drop in one React component, and give your website a little life.
           </p>
 
           <div className="level-grid">
-            <div className="level-card">
+            <article className="level-card">
               <div className="level-top">
-                <span className="level-num">level 01</span>
+                <span className="level-num">step 01</span>
+                <span className="level-stage">01 / install</span>
               </div>
-              <div className="level-tile">
-                <SpritePreview character={oneko} animation="alert" scale={2.5} />
+              <div className="level-visual level-visual-code">
+                <pre className="level-snippet">
+                  <code>{`$ npm install cursor-critters\n# pnpm add cursor-critters`}</code>
+                </pre>
               </div>
-              <div className="level-stage">stage: inspect</div>
-              <h3 className="level-title">check sprite</h3>
+              <h3 className="level-title">install the package</h3>
               <p className="level-body">
-                Verify transparent PNG/GIF dimensions, cell grid, and frame coordinates.
+                Add CursorCritters to your React project with a single command using npm or pnpm.
               </p>
-            </div>
+            </article>
 
-            <div className="level-card">
+            <article className="level-card">
               <div className="level-top">
-                <span className="level-num">level 02</span>
+                <span className="level-num">step 02</span>
+                <span className="level-stage">02 / choose</span>
               </div>
-              <div className="level-tile">
-                <SpritePreview character={gojo} animation="float" scale={1.7} />
+              <div className="level-visual level-visual-picker">
+                <div className="level-tile">
+                  <SpritePreview character={oneko} animation="alert" scale={2} />
+                </div>
+                <code className="level-prop-pill">character=&quot;oneko&quot;</code>
               </div>
-              <div className="level-stage">stage: configure</div>
-              <h3 className="level-title">map states</h3>
+              <h3 className="level-title">pick your companion</h3>
               <p className="level-body">
-                Describe walk, idle, sleep, and signature actions inside <code>character.json</code>.
+                Browse the gallery, pick a critter you love, and grab its registered character ID.
               </p>
-            </div>
+            </article>
 
-            <div className="level-card">
+            <article className="level-card">
               <div className="level-top">
-                <span className="level-num">level 03</span>
+                <span className="level-num">step 03</span>
+                <span className="level-stage">03 / integrate</span>
               </div>
-              <div className="level-tile">
-                <SpritePreview character={pikachu} animation="cheekSpark" scale={1.3} />
+              <div className="level-visual level-visual-code">
+                <pre className="level-snippet">
+                  <code>{`import { CursorCharacter }\n  from "cursor-critters";\n\n<CursorCharacter\n  character="oneko"\n  behavior="follow"\n/>`}</code>
+                </pre>
               </div>
-              <div className="level-stage">stage: validate</div>
-              <h3 className="level-title">run cli</h3>
+              <h3 className="level-title">drop it into react</h3>
               <p className="level-body">
-                Run <code>pnpm validate:characters</code> to verify every frame stays in bounds.
+                Render <code>CursorCharacter</code> anywhere in your app as a non-blocking Canvas 2D
+                overlay.
               </p>
-            </div>
+            </article>
 
-            <div className="level-card">
+            <article className="level-card">
               <div className="level-top">
-                <span className="level-num">level 04</span>
+                <span className="level-num">step 04</span>
+                <span className="level-stage">04 / customize</span>
               </div>
-              <div className="level-tile">
-                <SpritePreview character={luffy} animation="laugh" scale={0.75} />
+              <div className="level-visual level-visual-tune">
+                <div className="level-tune-head">
+                  <div className="level-tile level-tile-sm">
+                    <SpritePreview character={pikachu} animation="happyWave" scale={0.95} />
+                  </div>
+                  <div className="level-modes">follow · wander · static</div>
+                </div>
+                <div className="level-props-row">
+                  <code className="level-prop-pill">behavior=&quot;follow&quot;</code>
+                  <code className="level-prop-pill">speed=&#123;1.3&#125;</code>
+                  <code className="level-prop-pill">scale=&#123;1.5&#125;</code>
+                </div>
               </div>
-              <div className="level-stage">stage: ship</div>
-              <h3 className="level-title">drop into react</h3>
+              <h3 className="level-title">tune the personality</h3>
               <p className="level-body">
-                Render <code>&lt;CursorCharacter character=&quot;...&quot; /&gt;</code> anywhere.
+                Switch between follow, wander, or static modes and dial in speed, scale, and idle
+                timing.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
