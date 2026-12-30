@@ -55,8 +55,8 @@ const PIXEL_FLOWER_PATH =
  * Symmetrical 5-petal stepped pixel-art outline flower (25x24 grid) with a hollow square center.
  */
 export function PixelFlower({
-  size = 168,
-  color = "#2668E8",
+  size = 336,
+  color = "#E86EAF",
 }: {
   readonly size?: number;
   readonly color?: string;

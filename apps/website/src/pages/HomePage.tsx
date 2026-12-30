@@ -206,7 +206,7 @@ export function HomePage({
       {/* STATS */}
       <section className="bg-light stats-section">
         <div className="stats-decor-flower" aria-hidden="true">
-          <PixelFlower size={420} color="#2668E8" />
+          <PixelFlower size={336} color="#E86EAF" />
         </div>
         <div className="container">
           <div className="stats-grid">

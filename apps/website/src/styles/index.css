@@ -728,8 +728,8 @@ select {
 
 .stats-decor-flower {
   position: absolute;
-  right: -120px;
-  bottom: -110px;
+  right: -96px;
+  bottom: -88px;
   z-index: 1;
   pointer-events: none;
   user-select: none;
@@ -752,8 +752,8 @@ select {
 
 @media (max-width: 1120px) {
   .stats-decor-flower {
-    right: -110px;
-    bottom: -100px;
+    right: -88px;
+    bottom: -80px;
     transform: scale(0.82);
   }
 }
@@ -764,8 +764,8 @@ select {
   }
 
   .stats-decor-flower {
-    right: -85px;
-    bottom: -85px;
+    right: -68px;
+    bottom: -24px;
     transform: scale(0.58);
   }
 }
