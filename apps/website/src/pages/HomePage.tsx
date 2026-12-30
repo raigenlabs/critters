@@ -496,7 +496,6 @@ export function HomePage({
             <div className="level-card">
               <div className="level-top">
                 <span className="level-num">level 01</span>
-                <span className="cleared-badge">✓ cleared</span>
               </div>
               <div className="level-tile">
                 <SpritePreview character={oneko} animation="alert" scale={2.5} />
@@ -511,7 +510,6 @@ export function HomePage({
             <div className="level-card">
               <div className="level-top">
                 <span className="level-num">level 02</span>
-                <span className="cleared-badge">✓ cleared</span>
               </div>
               <div className="level-tile">
                 <SpritePreview character={gojo} animation="float" scale={1.7} />
@@ -526,7 +524,6 @@ export function HomePage({
             <div className="level-card">
               <div className="level-top">
                 <span className="level-num">level 03</span>
-                <span className="cleared-badge">✓ cleared</span>
               </div>
               <div className="level-tile">
                 <SpritePreview character={pikachu} animation="cheekSpark" scale={1.3} />
@@ -541,7 +538,6 @@ export function HomePage({
             <div className="level-card">
               <div className="level-top">
                 <span className="level-num">level 04</span>
-                <span className="cleared-badge">✓ cleared</span>
               </div>
               <div className="level-tile">
                 <SpritePreview character={luffy} animation="laugh" scale={0.75} />
@@ -552,33 +548,6 @@ export function HomePage({
                 Render <code>&lt;CursorCharacter character=&quot;...&quot; /&gt;</code> anywhere.
               </p>
             </div>
-          </div>
-
-          <div className="xp-bar-row">
-            <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
-              <span className="px-font" style={{ fontSize: "20px", color: "var(--color-surface)" }}>
-                xp
-              </span>
-              <div className="xp-blocks" aria-label="4 of 4 levels complete">
-                {Array.from({ length: 16 }).map((_, i) => (
-                  <span key={i} className="xp-block" />
-                ))}
-              </div>
-              <span className="px-font" style={{ fontSize: "18px", color: "var(--color-green)" }}>
-                4/4
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className="px-text-link"
-              style={{ color: "var(--color-accent)" }}
-              onClick={() => onNavigate("docs")}
-            >
-              <span className="underline" style={{ borderColor: "var(--color-accent)" }}>
-                level complete! read adding guide →
-              </span>
-            </button>
           </div>
         </div>
       </section>

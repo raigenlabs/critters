@@ -31,7 +31,7 @@
   --color-green: #45bf4b;
   --color-green-light: #b4eba7;
   --color-grid: #e2e2e2;
-  --color-dot: rgba(20, 20, 20, 0.6);
+  --color-dot: rgba(20, 20, 20, 0.5);
   --color-muted: #555555;
   --color-on-dark: #c4c4c4;
   --color-footer-body: #aeaeae;
@@ -1402,18 +1402,6 @@ select {
   color: var(--color-on-dark);
 }
 
-.cleared-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 8px;
-  border: 2px solid var(--color-green);
-  color: var(--color-green);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: lowercase;
-}
-
 .level-tile {
   margin-top: 24px;
   width: 96px;
@@ -1446,29 +1434,6 @@ select {
   font-weight: 500;
   line-height: 24px;
   color: var(--color-on-dark);
-}
-
-.xp-bar-row {
-  margin-top: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.xp-blocks {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.xp-block {
-  width: 24px;
-  height: 16px;
-  background: var(--color-green);
-  border: 1px solid var(--color-ink);
 }
 
 /* Player / Character Roster Cards */
