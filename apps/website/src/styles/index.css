@@ -130,6 +130,28 @@ select {
   color: var(--color-surface);
 }
 
+/* Pixel Skyline Dividers */
+.pixel-skyline {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.pixel-skyline-mobile {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .pixel-skyline-desktop {
+    display: none !important;
+  }
+
+  .pixel-skyline-mobile {
+    display: block !important;
+  }
+}
+
 /* Pixel Display Typography */
 .px-font {
   font-family: var(--font-display);

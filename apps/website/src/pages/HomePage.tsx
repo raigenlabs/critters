@@ -339,7 +339,7 @@ export function HomePage({
         </div>
       </section>
 
-      <PixelSkyline fill="#E0579C" />
+      <PixelSkyline from="#F0F0F0" to="#E0579C" />
 
       {/* PINK SECTION: LIVE PLAYGROUND + ENGINE ACCORDION */}
       <section id="playground-anchor" className="bg-pink pink-section">
@@ -410,7 +410,7 @@ export function HomePage({
         </div>
       </section>
 
-      <PixelSkyline fill="#E0579C" flip />
+      <PixelSkyline from="#E0579C" to="#F0F0F0" flip />
 
       {/* STAGGERED SHOWCASE CARDS ("BUILT FOR") */}
       <section className="bg-light audience-section">
@@ -479,7 +479,7 @@ export function HomePage({
         </div>
       </section>
 
-      <PixelSkyline fill="#141414" />
+      <PixelSkyline from="#F0F0F0" to="#141414" />
 
       {/* DARK SECTION: HOW IT WORKS ("from sprite to critter") */}
       <section className="bg-dark process-section">
@@ -583,17 +583,17 @@ export function HomePage({
         </div>
       </section>
 
-      <PixelSkyline fill="#141414" flip />
+      <PixelSkyline from="#141414" to="#F0F0F0" flip />
 
       {/* CHARACTER ROSTER / GALLERY */}
       <CharacterRosterSection onSelectForPlayground={onSelectForPlayground} />
 
-      <PixelSkyline fill="#E0579C" />
+      <PixelSkyline from="#F0F0F0" to="#E0579C" />
 
       {/* SPONSORS (inspired by florii.art) */}
       <SponsorsSection />
 
-      <PixelSkyline fill="#E0579C" flip />
+      <PixelSkyline from="#E0579C" to="#141414" flip />
     </>
   );
 }

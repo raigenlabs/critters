@@ -35,7 +35,7 @@ export function PlaygroundPage({
           </div>
         </div>
       </section>
-      <PixelSkyline fill="#E0579C" flip />
+      <PixelSkyline from="#E0579C" to="#141414" flip />
     </>
   );
 }

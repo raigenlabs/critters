@@ -124,7 +124,7 @@ export function App() {
         {route === "docs" && <DocsPage />}
       </main>
 
-      {route !== "home" && route !== "gallery" && <PixelSkyline fill="#141414" />}
+      {route === "docs" && <PixelSkyline from="#F0F0F0" to="#141414" />}
 
       <footer className="bg-dark site-footer">
         <div className="container">

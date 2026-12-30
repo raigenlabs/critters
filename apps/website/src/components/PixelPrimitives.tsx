@@ -1,7 +1,11 @@
 import React from "react";
 
 interface PixelSkylineProps {
-  readonly fill: string;
+  /** Background color of the section above the divider. */
+  readonly from: string;
+  /** Background color of the section below the divider. */
+  readonly to: string;
+  /** When false, `to` rises from the bottom into `from`; when true, `from` hangs from the top into `to`. */
   readonly flip?: boolean;
 }
 
@@ -11,13 +15,53 @@ const SKYLINE_HEIGHTS = [
   24, 48, 32, 16, 8, 24, 40, 24, 16, 32,
 ];
 
-/**
- * 8px-column irregular pixel skyline divider between contrasting section backgrounds.
- */
-export function PixelSkyline({ fill, flip = false }: PixelSkylineProps) {
+const SKYLINE_HEIGHTS_MOBILE = [
+  16, 32, 16, 40, 24, 8, 40, 24, 8, 32, 48, 16, 8, 24, 40, 16, 32, 48, 24, 8, 32, 40, 16, 8, 32,
+  48, 24, 16, 40, 24,
+];
+
+function renderSkylineSvg(
+  heights: readonly number[],
+  bgFill: string,
+  barFill: string,
+  flip: boolean,
+  className: string,
+) {
   const colW = 8;
   const maxH = 48;
-  const totalW = SKYLINE_HEIGHTS.length * colW;
+  const totalW = heights.length * colW;
+
+  return (
+    <svg
+      className={className}
+      viewBox={`0 0 ${totalW} ${maxH}`}
+      preserveAspectRatio="none"
+      shapeRendering="crispEdges"
+      style={{ width: "100%", height: "48px", display: "block" }}
+    >
+      <rect x={0} y={0} width={totalW} height={maxH} fill={bgFill} />
+      {heights.map((h, idx) =>
+        h > 0 ? (
+          <rect
+            key={idx}
+            x={idx * colW}
+            y={flip ? 0 : maxH - h}
+            width={colW}
+            height={h}
+            fill={barFill}
+          />
+        ) : null,
+      )}
+    </svg>
+  );
+}
+
+/**
+ * Responsive stepped pixel skyline divider connecting two adjacent section backgrounds.
+ */
+export function PixelSkyline({ from, to, flip = false }: PixelSkylineProps) {
+  const bgFill = flip ? to : from;
+  const barFill = flip ? from : to;
 
   return (
     <div
@@ -25,25 +69,8 @@ export function PixelSkyline({ fill, flip = false }: PixelSkylineProps) {
       aria-hidden="true"
       style={{ lineHeight: 0 }}
     >
-      <svg
-        viewBox={`0 0 ${totalW} ${maxH}`}
-        preserveAspectRatio="none"
-        shapeRendering="crispEdges"
-        style={{ width: "100%", height: "48px", display: "block" }}
-      >
-        {SKYLINE_HEIGHTS.map((h, idx) =>
-          h > 0 ? (
-            <rect
-              key={idx}
-              x={idx * colW}
-              y={flip ? 0 : maxH - h}
-              width={colW}
-              height={h}
-              fill={fill}
-            />
-          ) : null,
-        )}
-      </svg>
+      {renderSkylineSvg(SKYLINE_HEIGHTS, bgFill, barFill, flip, "pixel-skyline-desktop")}
+      {renderSkylineSvg(SKYLINE_HEIGHTS_MOBILE, bgFill, barFill, flip, "pixel-skyline-mobile")}
     </div>
   );
 }

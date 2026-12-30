@@ -10,9 +10,9 @@ export function GalleryPage({ onSelectForPlayground }: GalleryPageProps) {
   return (
     <>
       <CharacterRosterSection onSelectForPlayground={onSelectForPlayground} />
-      <PixelSkyline fill="#E0579C" />
+      <PixelSkyline from="#F0F0F0" to="#E0579C" />
       <SponsorsSection />
-      <PixelSkyline fill="#E0579C" flip />
+      <PixelSkyline from="#E0579C" to="#141414" flip />
     </>
   );
 }
