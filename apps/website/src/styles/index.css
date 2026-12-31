@@ -1394,7 +1394,7 @@ select {
 .level-stage {
   font-family: var(--font-display);
   font-size: 14px;
-  color: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .level-tile {
