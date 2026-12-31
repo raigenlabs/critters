@@ -95,6 +95,7 @@ export function HomePage({
   const luffy = getCharacterById("luffy") ?? oneko;
   const tanjiro = getCharacterById("tanjiro") ?? oneko;
   const guts = getCharacterById("guts") ?? oneko;
+  const gojo = getCharacterById("gojo") ?? oneko;
 
   const copyInstall = async () => {
     try {
@@ -485,7 +486,7 @@ export function HomePage({
         <div className="container">
           <div className="eyebrow">how it works</div>
           <h2 className="section-h2" style={{ color: "var(--color-surface)" }}>
-            zero to <span style={{ color: "var(--color-green)" }}>critter</span>
+            zero to <span style={{ color: "var(--color-accent)" }}>critter</span>
           </h2>
           <p className="section-lead" style={{ color: "var(--color-on-dark)", maxWidth: "560px" }}>
             Pick a companion, drop in one React component, and give your website a little life.
@@ -493,14 +494,9 @@ export function HomePage({
 
           <div className="level-grid">
             <article className="level-card">
-              <div className="level-top">
-                <span className="level-num">step 01</span>
-                <span className="level-stage">01 / install</span>
-              </div>
-              <div className="level-visual level-visual-code">
-                <pre className="level-snippet">
-                  <code>{`$ npm install cursor-critters\n# pnpm add cursor-critters`}</code>
-                </pre>
+              <div className="level-stage">01 / install</div>
+              <div className="level-tile">
+                <SpritePreview character={oneko} animation="idle" frameIndex={0} scale={2.5} />
               </div>
               <h3 className="level-title">install the package</h3>
               <p className="level-body">
@@ -509,15 +505,9 @@ export function HomePage({
             </article>
 
             <article className="level-card">
-              <div className="level-top">
-                <span className="level-num">step 02</span>
-                <span className="level-stage">02 / choose</span>
-              </div>
-              <div className="level-visual level-visual-picker">
-                <div className="level-tile">
-                  <SpritePreview character={oneko} animation="alert" scale={2} />
-                </div>
-                <code className="level-prop-pill">character=&quot;oneko&quot;</code>
+              <div className="level-stage">02 / choose</div>
+              <div className="level-tile">
+                <SpritePreview character={gojo} animation="idle" frameIndex={0} scale={1.7} />
               </div>
               <h3 className="level-title">pick your companion</h3>
               <p className="level-body">
@@ -526,39 +516,21 @@ export function HomePage({
             </article>
 
             <article className="level-card">
-              <div className="level-top">
-                <span className="level-num">step 03</span>
-                <span className="level-stage">03 / integrate</span>
-              </div>
-              <div className="level-visual level-visual-code">
-                <pre className="level-snippet">
-                  <code>{`import { CursorCharacter }\n  from "cursor-critters";\n\n<CursorCharacter\n  character="oneko"\n  behavior="follow"\n/>`}</code>
-                </pre>
+              <div className="level-stage">03 / integrate</div>
+              <div className="level-tile">
+                <SpritePreview character={pikachu} animation="idle" frameIndex={0} scale={1.3} />
               </div>
               <h3 className="level-title">drop it into react</h3>
               <p className="level-body">
-                Render <code>CursorCharacter</code> anywhere in your app as a non-blocking Canvas 2D
-                overlay.
+                Add your chosen critter to your React app with one simple component. It appears on
+                your site without getting in the way of buttons or links.
               </p>
             </article>
 
             <article className="level-card">
-              <div className="level-top">
-                <span className="level-num">step 04</span>
-                <span className="level-stage">04 / customize</span>
-              </div>
-              <div className="level-visual level-visual-tune">
-                <div className="level-tune-head">
-                  <div className="level-tile level-tile-sm">
-                    <SpritePreview character={pikachu} animation="happyWave" scale={0.95} />
-                  </div>
-                  <div className="level-modes">follow · wander · static</div>
-                </div>
-                <div className="level-props-row">
-                  <code className="level-prop-pill">behavior=&quot;follow&quot;</code>
-                  <code className="level-prop-pill">speed=&#123;1.3&#125;</code>
-                  <code className="level-prop-pill">scale=&#123;1.5&#125;</code>
-                </div>
+              <div className="level-stage">04 / customize</div>
+              <div className="level-tile">
+                <SpritePreview character={luffy} animation="idle" frameIndex={0} scale={0.75} />
               </div>
               <h3 className="level-title">tune the personality</h3>
               <p className="level-body">
