@@ -424,7 +424,7 @@ export function HomePage({
             <div className="audience-col-0">
               <div className="audience-card">
                 <div className="audience-sprite">
-                  <SpritePreview character={batman} animation="capeFlourish" frameIndex={1} scale={1} />
+                  <SpritePreview character={batman} animation="idle" frameIndex={0} scale={2.2} />
                 </div>
                 <div className="audience-card-title">personal portfolios</div>
               </div>
@@ -437,7 +437,7 @@ export function HomePage({
             <div className="audience-col-1">
               <div className="audience-card">
                 <div className="audience-sprite">
-                  <SpritePreview character={tanjiro} animation="waterBreathing" frameIndex={2} scale={1} />
+                  <SpritePreview character={tanjiro} animation="waterBreathing" frameIndex={2} scale={2.2} />
                 </div>
                 <div className="audience-card-title">open-source docs</div>
               </div>
@@ -450,7 +450,7 @@ export function HomePage({
             <div className="audience-col-2">
               <div className="audience-card">
                 <div className="audience-sprite">
-                  <SpritePreview character={luffy} animation="gumGumPistol" frameIndex={2} scale={1} />
+                  <SpritePreview character={luffy} animation="idle" frameIndex={0} scale={2.2} />
                 </div>
                 <div className="audience-card-title">indie web apps</div>
               </div>
@@ -462,8 +462,8 @@ export function HomePage({
 
             <div className="audience-col-3">
               <div className="audience-card">
-                <div className="audience-sprite">
-                  <SpritePreview character={guts} animation="cleave" frameIndex={4} scale={1} />
+                <div className="audience-sprite audience-sprite--guts">
+                  <SpritePreview character={guts} animation="cleave" frameIndex={4} scale={2.35} />
                 </div>
                 <div className="audience-card-title">custom sprite packs</div>
               </div>
