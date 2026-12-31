@@ -1615,8 +1615,9 @@ select {
   padding: 0;
   border: 2px dotted rgba(20, 20, 20, 0.2);
   border-radius: 8px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: visible;
   cursor: pointer;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease,
@@ -1630,8 +1631,9 @@ select {
   min-height: 0;
   border-radius: 6px;
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .sponsor-tooltip {
@@ -1703,31 +1705,28 @@ select {
 }
 
 @media (max-width: 639px) {
+  .sponsor-wall-scroll {
+    overflow: visible;
+  }
+
   .sponsor-wall-row {
-    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    max-width: 240px;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
   .sponsor-block {
-    width: 62px;
-    height: 62px;
-    flex: 0 0 62px;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
     border-radius: 7px;
   }
 
   .sponsor-block-frame {
     border-radius: 5px;
-  }
-}
-
-@media (max-width: 359px) {
-  .sponsor-wall-row {
-    gap: 10px;
-  }
-
-  .sponsor-block {
-    width: 54px;
-    height: 54px;
-    flex: 0 0 54px;
   }
 }
 
