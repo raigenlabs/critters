@@ -1,102 +1,92 @@
 import { useState } from "react";
-import {
-  COMMUNITY_SPONSOR_BLOCKS,
-  MAIN_SPONSOR,
-  type CommunitySponsorBlock,
-} from "../data/sponsors";
+import { COMMUNITY_SPONSOR_BLOCKS, type CommunitySponsorBlock } from "../data/sponsors";
 import { PixelIcon } from "./PixelPrimitives";
 
-function OccupiedBlockContent({
+function PixelSilhouetteFallback() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className="sponsor-silhouette"
+    >
+      <path
+        fill="currentColor"
+        d="M6 2h4v1H6V2zM5 3h6v4H5V3zm1 4h4v1H6V7zM4 9h8v1H4V9zm-1 1h10v4H3v-4z"
+      />
+    </svg>
+  );
+}
+
+function OccupiedBlockImage({
   block,
 }: {
   readonly block: Extract<CommunitySponsorBlock, { status: "occupied" }>;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
-  const initial = block.name.trim().charAt(0).toUpperCase() || "?";
 
-  return (
-    <>
-      <div className="sponsor-avatar-box" aria-hidden={!block.avatarUrl || imgFailed}>
-        {block.avatarUrl && !imgFailed ? (
-          <img
-            src={block.avatarUrl}
-            alt={`${block.name} avatar`}
-            className="sponsor-avatar-img"
-            loading="lazy"
-            onError={() => setImgFailed(true)}
-          />
-        ) : (
-          <span className="sponsor-avatar-fallback">{initial}</span>
-        )}
-      </div>
-      <div className="sponsor-block-meta">
-        <span className="sponsor-block-name">{block.name}</span>
-        {block.tag && <span className="sponsor-block-tag">{block.tag}</span>}
-      </div>
-    </>
-  );
+  if (block.avatarUrl && !imgFailed) {
+    return (
+      <img
+        src={block.avatarUrl}
+        alt={`${block.name} avatar`}
+        className="sponsor-avatar-img"
+        loading="lazy"
+        onError={() => setImgFailed(true)}
+      />
+    );
+  }
+
+  return <PixelSilhouetteFallback />;
 }
 
 export function SponsorsSection() {
-  const activeMain = MAIN_SPONSOR.active;
-
   return (
     <section id="sponsors" className="bg-pink pink-section">
       <div className="container">
         <div className="sponsors-header">
-          <div className="sponsors-header-copy">
-            <div className="eyebrow" style={{ color: "var(--color-ink)" }}>
-              support open source
-            </div>
-            <h2 className="section-h2">sponsors</h2>
-            <p className="section-lead" style={{ maxWidth: "540px" }}>
-              Help keep critters free and open-source. Claim the hero spotlight as our main brand
-              sponsor, or grab a community block on the pixel wall.
-            </p>
+          <div className="eyebrow" style={{ color: "var(--color-ink)" }}>
+            support open source
           </div>
-
-          <a
-            href={activeMain ? activeMain.url : MAIN_SPONSOR.claimUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="main-sponsor-callout"
-          >
-            <span className="main-sponsor-kicker">main brand sponsor</span>
-            <span className="main-sponsor-action">
-              <span>{activeMain ? activeMain.name : "claim hero spot"}</span>
-              <PixelIcon name="arrow-right" size={18} color="currentColor" />
-            </span>
-          </a>
+          <h2 className="section-h2">sponsors</h2>
+          <p className="section-lead" style={{ maxWidth: "520px", marginInline: "auto" }}>
+            Help keep critters free and open-source. Claim the hero spotlight as our main brand
+            sponsor, or grab one of five spots on the supporter row.
+          </p>
         </div>
 
-        <div className="sponsor-wall-grid" aria-label="Community sponsor blocks">
-          {COMMUNITY_SPONSOR_BLOCKS.map((block) =>
-            block.status === "occupied" ? (
-              <a
-                key={block.id}
-                href={block.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sponsor-block is-occupied"
-              >
-                <OccupiedBlockContent block={block} />
-              </a>
-            ) : (
-              <a
-                key={block.id}
-                href={block.checkoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sponsor-block is-available"
-                aria-label={`Claim community sponsor ${block.id}`}
-              >
-                <span className="sponsor-open-plus" aria-hidden="true">
-                  <PixelIcon name="plus" size={20} color="currentColor" />
-                </span>
-                <span className="sponsor-open-label">{block.label}</span>
-              </a>
-            ),
-          )}
+        <div className="sponsor-wall-scroll">
+          <div className="sponsor-wall-row" role="list" aria-label="Community sponsor blocks">
+            {COMMUNITY_SPONSOR_BLOCKS.map((block, index) =>
+              block.status === "occupied" ? (
+                <a
+                  key={block.id}
+                  role="listitem"
+                  href={block.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sponsor-block is-occupied"
+                  aria-label={`Visit sponsor ${block.name}`}
+                >
+                  <OccupiedBlockImage block={block} />
+                </a>
+              ) : (
+                <a
+                  key={block.id}
+                  role="listitem"
+                  href={block.checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sponsor-block is-available"
+                  aria-label={`Claim available sponsor slot ${index + 1}`}
+                >
+                  <PixelIcon name="plus" size={18} color="currentColor" />
+                </a>
+              ),
+            )}
+          </div>
         </div>
       </div>
     </section>

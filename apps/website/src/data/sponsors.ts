@@ -33,12 +33,10 @@ export type CommunitySponsorBlock =
       readonly name: string;
       readonly url: string;
       readonly avatarUrl?: string;
-      readonly tag?: string;
     }
   | {
       readonly id: string;
       readonly status: "available";
-      readonly label: string;
       readonly checkoutUrl: string;
     };
 
@@ -56,17 +54,9 @@ export const COMMUNITY_SPONSOR_BLOCKS: readonly CommunitySponsorBlock[] = [
     name: "raigenlabs",
     url: "https://github.com/raigenlabs/kritters",
     avatarUrl: "https://github.com/raigenlabs.png?size=96",
-    tag: "creator",
   },
-  { id: "block-02", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-03", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-04", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-05", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-06", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-07", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-08", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-09", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-10", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-11", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-12", status: "available", label: "open slot", checkoutUrl: GITHUB_SPONSORS_URL },
+  { id: "block-02", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
+  { id: "block-03", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
+  { id: "block-04", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
+  { id: "block-05", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
 ];
