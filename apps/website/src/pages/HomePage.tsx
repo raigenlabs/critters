@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { getCharacterById, gojo, listCharacters, luffy, oneko, tanjiro } from "cursor-critters";
 import { CharacterRosterSection } from "../components/CharacterRosterSection";
-import { HeroCatStack } from "../components/HeroCatStack";
 import { HeroGroupCritters } from "../components/HeroGroupCritters";
+import { HeroSponsorLabel } from "../components/HeroSponsorLabel";
 import {
   OsWindow,
   PixelCloud,
@@ -144,10 +144,7 @@ export function HomePage({
         <HeroGroupCritters containerRef={heroRef} zIndex={1} />
 
         <div className="container hero-inner">
-          <div className="label-box">
-            <HeroCatStack />
-            <span>react + canvas 2d pixel companions</span>
-          </div>
+          <HeroSponsorLabel />
 
           <h1 className="hero-h1">
             <span className="hero-line-1">CRITTERS</span>
