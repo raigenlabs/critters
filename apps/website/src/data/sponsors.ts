@@ -31,14 +31,23 @@ export type CommunitySponsorBlock =
       readonly id: string;
       readonly status: "occupied";
       readonly name: string;
+      /** Compact label shown in the hover/focus tag; falls back to `name`. */
+      readonly displayName?: string;
       readonly url: string;
       readonly avatarUrl?: string;
     }
   | {
       readonly id: string;
       readonly status: "available";
-      readonly checkoutUrl: string;
     };
+
+export interface SponsorApplicationDraft {
+  readonly slotId: string;
+  readonly name: string;
+  readonly email: string;
+  readonly url: string;
+  readonly message: string;
+}
 
 export const GITHUB_SPONSORS_URL = "https://github.com/sponsors/raigenlabs";
 
@@ -51,12 +60,13 @@ export const COMMUNITY_SPONSOR_BLOCKS: readonly CommunitySponsorBlock[] = [
   {
     id: "block-01",
     status: "occupied",
-    name: "raigenlabs",
+    name: "Raigen Labs",
+    displayName: "Raigen",
     url: "https://github.com/raigenlabs/kritters",
     avatarUrl: "https://github.com/raigenlabs.png?size=96",
   },
-  { id: "block-02", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-03", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-04", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
-  { id: "block-05", status: "available", checkoutUrl: GITHUB_SPONSORS_URL },
+  { id: "block-02", status: "available" },
+  { id: "block-03", status: "available" },
+  { id: "block-04", status: "available" },
+  { id: "block-05", status: "available" },
 ];

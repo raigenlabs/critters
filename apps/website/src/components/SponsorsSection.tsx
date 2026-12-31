@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { COMMUNITY_SPONSOR_BLOCKS, type CommunitySponsorBlock } from "../data/sponsors";
 import { PixelIcon } from "./PixelPrimitives";
+import { SponsorClaimModal } from "./SponsorClaimModal";
 
 function PixelSilhouetteFallback() {
   return (
@@ -33,7 +34,6 @@ function OccupiedBlockImage({
         src={block.avatarUrl}
         alt={`${block.name} avatar`}
         className="sponsor-avatar-img"
-        loading="lazy"
         onError={() => setImgFailed(true)}
       />
     );
@@ -43,6 +43,8 @@ function OccupiedBlockImage({
 }
 
 export function SponsorsSection() {
+  const [activeSlotId, setActiveSlotId] = useState<string | null>(null);
+
   return (
     <section id="sponsors" className="bg-pink pink-section">
       <div className="container">
@@ -70,25 +72,33 @@ export function SponsorsSection() {
                   className="sponsor-block is-occupied"
                   aria-label={`Visit sponsor ${block.name}`}
                 >
-                  <OccupiedBlockImage block={block} />
+                  <span className="sponsor-tooltip" aria-hidden="true">
+                    {block.displayName ?? block.name}
+                  </span>
+                  <span className="sponsor-block-frame">
+                    <OccupiedBlockImage block={block} />
+                  </span>
                 </a>
               ) : (
-                <a
+                <button
                   key={block.id}
+                  type="button"
                   role="listitem"
-                  href={block.checkoutUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="sponsor-block is-available"
                   aria-label={`Claim available sponsor slot ${index + 1}`}
+                  onClick={() => setActiveSlotId(block.id)}
                 >
-                  <PixelIcon name="plus" size={18} color="currentColor" />
-                </a>
+                  <span className="sponsor-block-frame">
+                    <PixelIcon name="plus" size={18} color="currentColor" />
+                  </span>
+                </button>
               ),
             )}
           </div>
         </div>
       </div>
+
+      <SponsorClaimModal slotId={activeSlotId} onClose={() => setActiveSlotId(null)} />
     </section>
   );
 }

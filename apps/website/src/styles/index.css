@@ -1584,7 +1584,8 @@ select {
 }
 
 .sponsor-wall-scroll {
-  margin-top: 36px;
+  margin-top: 4px;
+  padding-top: 38px;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -1607,16 +1608,55 @@ select {
 }
 
 .sponsor-block {
-  width: 68px;
-  height: 68px;
-  flex: 0 0 68px;
-  border: 2px dotted var(--color-ink);
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  padding: 0;
+  border: 2px dotted rgba(20, 20, 20, 0.2);
   border-radius: 8px;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
+  cursor: pointer;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease,
     border-color 0.14s ease;
+}
+
+.sponsor-block-frame {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.sponsor-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  padding: 4px 8px;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.sponsor-block.is-occupied:hover .sponsor-tooltip,
+.sponsor-block.is-occupied:focus-visible .sponsor-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .sponsor-block.is-occupied {
@@ -1628,18 +1668,20 @@ select {
 .sponsor-block.is-occupied:hover,
 .sponsor-block.is-occupied:focus-visible {
   transform: translateY(-2px);
+  border-color: rgba(20, 20, 20, 0.45);
   box-shadow: var(--shadow-sm);
   outline: none;
 }
 
 .sponsor-block.is-available {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.45);
   color: var(--color-ink);
 }
 
 .sponsor-block.is-available:hover,
 .sponsor-block.is-available:focus-visible {
   background: var(--color-surface);
+  border-color: rgba(20, 20, 20, 0.45);
   transform: translateY(-2px);
   box-shadow: var(--shadow-xs);
   outline: none;
@@ -1648,6 +1690,8 @@ select {
 .sponsor-avatar-img {
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -1664,10 +1708,14 @@ select {
   }
 
   .sponsor-block {
-    width: 56px;
-    height: 56px;
-    flex: 0 0 56px;
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
     border-radius: 7px;
+  }
+
+  .sponsor-block-frame {
+    border-radius: 5px;
   }
 }
 
@@ -1677,9 +1725,129 @@ select {
   }
 
   .sponsor-block {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-block,
+  .sponsor-tooltip {
+    transition: none;
+  }
+}
+
+/* Sponsor Claim Modal */
+.sponsor-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(20, 20, 20, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.sponsor-modal-window {
+  width: min(100%, 480px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+.sponsor-modal-close {
+  width: 28px;
+  height: 28px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sponsor-modal-close:hover,
+.sponsor-modal-close:focus-visible {
+  background: var(--color-accent);
+  outline: 2px solid var(--color-surface);
+  outline-offset: 2px;
+}
+
+.sponsor-modal-body {
+  padding: 24px;
+}
+
+.sponsor-modal-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.1;
+  text-transform: lowercase;
+}
+
+.sponsor-modal-copy {
+  margin: 10px 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.sponsor-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.sponsor-textarea {
+  height: auto;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.sponsor-field-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b4235a;
+}
+
+.sponsor-submit-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+}
+
+.sponsor-handoff-box {
+  background: var(--color-bg);
+  border: var(--border);
+  padding: 16px;
+}
+
+.sponsor-handoff-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin-bottom: 8px;
+  text-transform: lowercase;
+}
+
+.sponsor-handoff-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.sponsor-handoff-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 479px) {
+  .sponsor-modal-body {
+    padding: 18px;
   }
 }
 
