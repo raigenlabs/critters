@@ -1104,7 +1104,7 @@ select {
   position: relative;
   overflow: hidden;
   border-bottom: var(--border);
-  padding: 24px 16px;
+  padding: 0;
 }
 
 .accordion-row::before {
@@ -1126,10 +1126,22 @@ select {
 }
 
 .accordion-main {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 24px 16px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   display: grid;
   grid-template-columns: 72px 1.2fr 1fr 48px;
   gap: 24px;
   align-items: center;
+}
+
+.accordion-row.is-open .accordion-main {
+  padding-bottom: 16px;
 }
 
 .accordion-desc-mobile {
@@ -1190,15 +1202,21 @@ select {
     border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.accordion-toggle:focus-visible,
+.accordion-main:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -4px;
+}
+
+.accordion-row.is-open .accordion-main:focus-visible,
+.accordion-row:hover .accordion-main:focus-visible,
 .accordion-extra .px-text-link:focus-visible {
   outline: 2px solid var(--color-surface);
-  outline-offset: 2px;
+  outline-offset: -4px;
 }
 
 .accordion-extra {
-  margin-top: 16px;
-  padding-left: 96px;
+  margin-top: 0;
+  padding: 0 16px 24px 112px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1212,7 +1230,7 @@ select {
 
 @media (max-width: 1023px) {
   .accordion-extra {
-    padding-left: 0;
+    padding: 0 16px 24px;
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;

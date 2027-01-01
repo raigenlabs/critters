@@ -364,24 +364,28 @@ export function HomePage({
           <div className="accordion-list">
             {ENGINE_FEATURES.map((row) => {
               const isOpen = openRow === row.num;
+              const panelId = `engine-feature-panel-${row.num}`;
+              const titleId = `engine-feature-title-${row.num}`;
               return (
                 <div key={row.num} className={`accordion-row ${isOpen ? "is-open" : ""}`}>
-                  <div className="accordion-main">
+                  <button
+                    type="button"
+                    className="accordion-main"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenRow(isOpen ? null : row.num)}
+                  >
                     <span className="accordion-num">{row.num}</span>
-                    <span className="accordion-title">{row.title}</span>
+                    <span id={titleId} className="accordion-title">
+                      {row.title}
+                    </span>
                     <span className="accordion-desc accordion-desc-desktop">{row.desc}</span>
-                    <button
-                      type="button"
-                      className="accordion-toggle"
-                      aria-expanded={isOpen}
-                      aria-label={`Toggle ${row.title}`}
-                      onClick={() => setOpenRow(isOpen ? null : row.num)}
-                    >
+                    <span className="accordion-toggle" aria-hidden="true">
                       <PixelIcon name={isOpen ? "close" : "plus"} size={20} color="currentColor" />
-                    </button>
-                  </div>
+                    </span>
+                  </button>
                   {isOpen && (
-                    <div className="accordion-extra">
+                    <div id={panelId} role="region" aria-labelledby={titleId} className="accordion-extra">
                       <p className="accordion-desc accordion-desc-mobile">{row.desc}</p>
                       <div className="chip-row">
                         {row.chips.map((c) => (
